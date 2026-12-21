@@ -1,0 +1,9 @@
+{
+ "round_trips": 70,
+ "exact": 70,
+ "wrong_keys_tested": 200,
+ "wrong_keys_accepted": 0,
+ "clean_covers_tested": 7,
+ "clean_covers_accepted": 0,
+ "other_block_sizes_found": true
+}

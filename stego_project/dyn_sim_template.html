@@ -1,0 +1,448 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>محاكاة إخفاء LSB الديناميكي</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* التخطيط: عمود قراءة واحد، ولوحتان جنباً إلى جنب على الشاشات العريضة */
+:root {
+  --bg: #f4f3ee; --surface: #ffffff; --ink: #1b2129; --muted: #5b6573; --line: #dcdad0;
+  --soft: #eceae2; --accent: #0c7a70; --accent-ink: #ffffff;
+  --kept: #15803d; --lost: #c62828; --new: #1d4ed8; --band: #f59e0b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1214; --surface: #161b20; --ink: #e8ebef; --muted: #9aa4af; --line: #2a3139;
+    --soft: #1d232a; --accent: #3cc3b5; --accent-ink: #0b1210;
+    --kept: #4ade80; --lost: #f87171; --new: #60a5fa; --band: #fbbf24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1214; --surface: #161b20; --ink: #e8ebef; --muted: #9aa4af; --line: #2a3139;
+  --soft: #1d232a; --accent: #3cc3b5; --accent-ink: #0b1210;
+  --kept: #4ade80; --lost: #f87171; --new: #60a5fa; --band: #fbbf24;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.75 Tajawal, system-ui, "Segoe UI", Arial, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+  overflow-x: hidden;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; min-width: 0; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.3; margin: 0; font-weight: 800; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0 0 6px; font-weight: 800; text-wrap: balance; }
+h3 { font-size: 17px; margin: 0 0 8px; font-weight: 700; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+.kicker { font-size: 13px; letter-spacing: .04em; color: var(--accent); font-weight: 700; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; min-width: 0;
+}
+.muted { color: var(--muted); font-size: 15px; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; gap: 20px; grid-template-columns: 1fr; min-width: 0; }
+@media (min-width: 780px) { .grid2 { grid-template-columns: 1.15fr 1fr; } }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.stat { background: var(--soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.stat b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.frame { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: var(--soft); }
+.frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+
+label.row { display: grid; gap: 6px; margin-top: 14px; }
+label.row > span { font-size: 15px; color: var(--muted); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--soft); }
+.seg button {
+  font: inherit; font-size: 15px; border: 0; background: transparent; color: var(--ink);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.seg button:focus-visible, input:focus-visible, select:focus-visible, .cb:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.verdict { display: grid; gap: 8px; margin-top: 14px; }
+.verdict .line { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.pill { font-weight: 700; font-size: 14px; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.pill.yes { background: color-mix(in srgb, var(--kept) 18%, transparent); color: var(--kept); }
+.pill.no { background: color-mix(in srgb, var(--lost) 18%, transparent); color: var(--lost); }
+.pill.na { background: var(--soft); color: var(--muted); }
+
+.calc { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .calc { grid-template-columns: 1fr 1fr; } }
+.bits { display: flex; gap: 10px; flex-wrap: wrap; }
+.cb { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; background: var(--soft); font-size: 15px; }
+.cb input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+select { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.result { border-radius: 10px; padding: 14px; background: var(--soft); border: 1px solid var(--line); }
+.result strong { font-size: 18px; }
+
+.scroll { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 700; color: var(--muted); font-size: 14px; }
+tr.used td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+tr.used td:first-child { font-weight: 800; }
+canvas.hist { width: 100%; height: auto; display: block; background: var(--soft); border-radius: 8px; }
+.note { font-size: 15px; color: var(--muted); border-inline-start: 3px solid var(--band); padding-inline-start: 12px; }
+ul.limits { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+
+<header class="card">
+  <p class="kicker">محاكاة تفاعلية · البيانات من الكود الفعلي</p>
+  <h1>إخفاء <span dir="ltr">LSB</span> بانتقاء ديناميكي للحاملات</h1>
+  <p class="lead">
+    كل صورة تحدد مواقع الإخفاء من متوسطها هي: القنوات التي تقع قيمتها ضمن ±3 من المتوسط.
+    هذه القنوات لا تتغير قيمتها عند تباين ±10%، ولا يتغير ترتيبها. التغيير الوحيد الذي تحتاج الطريقة إلى عكسه هو إزاحة السطوع، وهذا يُعكس بالبحث.
+  </p>
+  <p class="muted" style="margin-top:10px">الرسالة المخفاة في هذه المحاكاة: <span class="mono" id="msgText"></span></p>
+</header>
+
+<section class="grid2">
+  <div class="card">
+    <h2>١. الحاملات في الصورة</h2>
+    <p class="muted">الأخضر يبيّن القنوات التي تحمل بتة. المحاكاة على نسخة 256×256 من الصورة الأصلية.</p>
+    <div class="frame" style="margin-top:14px">
+      <canvas id="baseC" width="256" height="256"></canvas>
+      <canvas id="overC" width="256" height="256"></canvas>
+    </div>
+    <div class="legend"><span><i style="background:var(--kept)"></i>بكسل يحمل بتة</span></div>
+  </div>
+
+  <div class="card">
+    <h2>المتوسط ونطاق الحاملات</h2>
+    <p class="muted">توزيع القيم بعد إلغاء البت الأدنى. الشريط البرتقالي هو النطاق ±3 حول المتوسط.</p>
+    <canvas class="hist" id="histC" width="512" height="170" style="margin-top:14px"></canvas>
+    <div class="stats">
+      <div class="stat"><b class="mono" id="sCenter">—</b><span>متوسط الصورة (المركز)</span></div>
+      <div class="stat"><b class="mono" id="sCarriers">—</b><span>قنوات حاملة</span></div>
+      <div class="stat"><b class="mono" id="sPct">—</b><span>من إجمالي القنوات</span></div>
+      <div class="stat"><b class="mono" id="sCap">—</b><span>سعة تقريبية (بايت)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>٢. جرّب الهجوم</h2>
+  <p class="muted">اختر نوع الهجوم ومقداره. الصورة اليمنى تعرض ما يراه المستخرِج مباشرة دون عكس الإزاحة.</p>
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <div class="seg" role="group" aria-label="نوع الهجوم">
+        <button id="modeB" aria-pressed="true">سطوع</button>
+        <button id="modeC" aria-pressed="false">تباين</button>
+      </div>
+      <label class="row"><span id="attackLabel">إزاحة السطوع: <b class="mono">0</b></span>
+        <input type="range" id="attackSlider" min="-32" max="32" step="1" value="0"></label>
+
+      <div class="stats">
+        <div class="stat"><b class="mono" id="aKept">—</b><span>حاملات أصلية بقيت حاملة</span></div>
+        <div class="stat"><b class="mono" id="aOk">—</b><span>منها بتّها سليمة</span></div>
+        <div class="stat"><b class="mono" id="aNew">—</b><span>حاملات جديدة ظهرت</span></div>
+        <div class="stat"><b class="mono" id="aLost">—</b><span>حاملات فقدت صفتها</span></div>
+      </div>
+
+      <div class="verdict">
+        <div class="line"><span>استخراج مباشر</span><span class="pill" id="vDirect">—</span></div>
+        <div class="line"><span>مع البحث عن إزاحة السطوع</span><span class="pill" id="vRobust">—</span></div>
+      </div>
+      <p class="note" style="margin-top:14px" id="attackNote"></p>
+    </div>
+
+    <div>
+      <div class="frame">
+        <canvas id="attackC" width="256" height="256"></canvas>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--kept)"></i>حاملة بقيت وبتّها سليمة</span>
+        <span><i style="background:var(--lost)"></i>حاملة فقدت صفتها أو تغيّرت بتّها</span>
+        <span><i style="background:var(--new)"></i>قناة صارت حاملة ولم تكن</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>٣. كيف تُحفظ البتان في ثلاث حاملات</h2>
+  <p class="muted">كل مجموعة من 3 حاملات تحمل بتين. تُغيّر حاملة واحدة على الأكثر، ويبيّن الحاسب أيها.</p>
+  <div class="calc" style="margin-top:14px">
+    <div>
+      <h3>بتات الحاملات الثلاث الحالية</h3>
+      <div class="bits" role="group" aria-label="بتات الحاملات">
+        <label class="cb"><input type="checkbox" id="l1" checked> الحاملة 1 = <span class="mono" id="v1">1</span></label>
+        <label class="cb"><input type="checkbox" id="l2"> الحاملة 2 = <span class="mono" id="v2">0</span></label>
+        <label class="cb"><input type="checkbox" id="l3" checked> الحاملة 3 = <span class="mono" id="v3">1</span></label>
+      </div>
+      <h3 style="margin-top:16px">البتان المراد إخفاؤهما</h3>
+      <select id="target" aria-label="البتان المراد إخفاؤهما">
+        <option value="0">00</option>
+        <option value="1">01</option>
+        <option value="2" selected>10</option>
+        <option value="3">11</option>
+      </select>
+    </div>
+    <div class="result" id="hamRes"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>٤. اختيار نطاق الحاملات</h2>
+  <p class="muted">كلما اتسع النطاق زادت السعة، لكن الحاملات تبقى ثابتة تحت التباين إلى حد معيّن. الصف المظلل هو ما تستخدمه الطريقة.</p>
+  <div class="scroll" style="margin-top:14px">
+    <table>
+      <thead><tr><th>النطاق ±</th><th>نسبة الحاملات</th><th>السعة (بايت)</th><th>تباين 1.1</th><th>تباين 0.9</th><th>سطوع +1 بالبحث</th></tr></thead>
+      <tbody id="bandBody"></tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px">النطاقان ±2 و±3 متطابقان، لأن القيم المُقنّعة زوجية دائماً.</p>
+</section>
+
+<section class="card">
+  <h2>٥. نتائج الهجمات على هذه الصورة</h2>
+  <div class="scroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th>الهجوم</th><th>الاستخراج</th></tr></thead>
+      <tbody id="othersBody"></tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <div class="line"><span>إزاحات السطوع المستخرَجة</span><span class="pill yes" id="brightSummary">—</span></div>
+    <div class="line"><span>قيم التباين المستخرَجة مباشرة</span><span class="pill yes" id="contrastSummary">—</span></div>
+  </div>
+  <h3 style="margin-top:18px">حدود الطريقة</h3>
+  <ul class="limits">
+    <li>الهجمات غير الخطية (gamma، JPEG، الضوضاء) تغيّر البتات نفسها، فلا تنفعها أي إزاحة أو انتقاء للحاملات.</li>
+    <li>تغيير الحجم بالاستيفاء يعيد حساب كل بكسل، فتتغير الحاملات والبتات معاً.</li>
+    <li>السعة أصغر بكثير من طريقة LSB الكاملة: نحو 2–3% من القنوات، وهو ثمن الثبات.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const W = D.W, H = D.H, NV = W * H * 3, BAND = D.band_in_use;
+const $ = (id) => document.getElementById(id);
+$("msgText").textContent = D.msg;
+
+const S = Uint8Array.from(atob(D.pix), (c) => c.charCodeAt(0));   // الصورة المخفاة (RGB)
+
+function masked(arr) { const m = new Uint8Array(arr.length); for (let i = 0; i < arr.length; i++) m[i] = arr[i] & 0xFE; return m; }
+function mean(arr) { let s = 0; for (let i = 0; i < arr.length; i++) s += arr[i]; return s / arr.length; }
+function carrierFlags(m, c) { const f = new Uint8Array(m.length); for (let i = 0; i < m.length; i++) f[i] = Math.abs(m[i] - c) <= BAND ? 1 : 0; return f; }
+function capacityBytes(count) { return Math.floor(Math.floor(count / 3) * 2 / 8) - 8; }
+
+function paint(canvas, colorOfPixel) {
+  const ctx = canvas.getContext("2d");
+  const img = ctx.createImageData(W, H);
+  for (let p = 0; p < W * H; p++) {
+    const [r, g, b, a] = colorOfPixel(p);
+    img.data[p * 4] = r; img.data[p * 4 + 1] = g; img.data[p * 4 + 2] = b; img.data[p * 4 + 3] = a;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function paintBase(canvas, pixels) {
+  paint(canvas, (p) => [pixels[p * 3], pixels[p * 3 + 1], pixels[p * 3 + 2], 255]);
+}
+
+// ---------- ١: الحاملات في الصورة الأصلية ----------
+const mS = masked(S);
+const cS = Math.round(mean(mS));
+const fS = carrierFlags(mS, cS);
+let nS = 0; for (let i = 0; i < NV; i++) nS += fS[i];
+
+paintBase($("baseC"), S);
+paint($("overC"), (p) => (fS[p * 3] | fS[p * 3 + 1] | fS[p * 3 + 2])
+  ? [22, 163, 74, 150] : [0, 0, 0, 0]);
+
+$("sCenter").textContent = cS;
+$("sCarriers").textContent = nS.toLocaleString("ar");
+$("sPct").textContent = (nS / NV * 100).toFixed(2) + "%";
+$("sCap").textContent = capacityBytes(nS);
+
+function drawHistogram() {
+  const c = $("histC"), ctx = c.getContext("2d");
+  const bins = new Array(128).fill(0);
+  for (let i = 0; i < NV; i++) bins[mS[i] >> 1]++;
+  const max = Math.max(...bins);
+  const bw = c.width / 128;
+  ctx.clearRect(0, 0, c.width, c.height);
+  const cs = getComputedStyle(document.documentElement);
+  const bandC = cs.getPropertyValue("--band").trim();
+  const inkC = cs.getPropertyValue("--muted").trim();
+  const barC = cs.getPropertyValue("--accent").trim();
+  for (let b = 0; b < 128; b++) {
+    const v = b * 2;
+    const h = (bins[b] / max) * (c.height - 24);
+    const inBand = Math.abs(v - cS) <= BAND;
+    ctx.fillStyle = inBand ? bandC : barC;
+    ctx.globalAlpha = inBand ? 1 : 0.55;
+    ctx.fillRect(b * bw, c.height - 18 - h, Math.max(1, bw - 1), h);
+  }
+  ctx.globalAlpha = 1;
+  const x = (cS / 2 + 0.5) * bw;
+  ctx.strokeStyle = inkC; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height - 18); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = inkC; ctx.font = "14px Tajawal, sans-serif";
+  ctx.fillText("0", 2, c.height - 4); ctx.fillText("255", c.width - 30, c.height - 4);
+  ctx.fillText("المتوسط " + cS, Math.min(x + 6, c.width - 90), 16);
+}
+drawHistogram();
+
+// ---------- ٢: الهجوم ----------
+const sliderEl = $("attackSlider");
+let mode = "bright";
+
+// المستخرِج يجرّب مراكز قريبة حتى يتحقق التوقيع. هنا نعرض المركز الذي يطابق أكبر عدد من الحاملات الأصلية
+function bestCenter(m) {
+  const base = Math.round(mean(m));
+  const order = [0];
+  for (let d = 1; d <= 10; d++) order.push(d, -d);
+  let best = null, bestOv = -1;
+  for (const dc of order) {
+    const f = carrierFlags(m, base + dc);
+    let ov = 0;
+    for (let i = 0; i < NV; i++) ov += f[i] & fS[i];
+    if (ov > bestOv) { bestOv = ov; best = f; }
+  }
+  return best;
+}
+
+function attackedPixels() {
+  const A = new Uint8Array(NV);
+  if (mode === "bright") {
+    const k = Number(sliderEl.value);
+    for (let i = 0; i < NV; i++) A[i] = Math.min(255, Math.max(0, S[i] + k));
+  } else {
+    const g = 0.8 + 0.05 * Number(sliderEl.value);
+    const mu = mean(S);
+    for (let i = 0; i < NV; i++) A[i] = Math.min(255, Math.max(0, Math.round((S[i] - mu) * g + mu)));
+  }
+  return A;
+}
+
+function attackValue() {
+  return mode === "bright" ? Number(sliderEl.value) : Math.round((0.8 + 0.05 * Number(sliderEl.value)) * 100) / 100;
+}
+
+function setPill(el, value) {
+  if (value === null) { el.textContent = "—"; el.className = "pill na"; return; }
+  el.textContent = value ? "نعم" : "لا";
+  el.className = "pill " + (value ? "yes" : "no");
+}
+
+function updateAttack() {
+  const A = attackedPixels();
+  const mA = masked(A);
+  const fA = bestCenter(mA);
+
+  // كل قناة: 1 أخضر = حاملة بقيت وبتّها سليمة، 2 أحمر = فقدت صفتها أو تغيّرت بتّها، 4 أزرق = جديدة
+  const pixFlags = new Uint8Array(W * H);
+  let kept = 0, ok = 0, lost = 0, added = 0;
+  for (let i = 0; i < NV; i++) {
+    const o = fS[i], a = fA[i];
+    const changed = ((S[i] ^ A[i]) & 1) === 1;
+    let code = 0;
+    if (o && a) { kept++; if (changed) code = 2; else { ok++; code = 1; } }
+    else if (o && !a) { lost++; code = 2; }
+    else if (!o && a) { added++; code = 4; }
+    pixFlags[(i / 3) | 0] |= code;
+  }
+  paint($("attackC"), (p) => {
+    const f = pixFlags[p];
+    if (f & 2) return [220, 38, 38, 190];
+    if (f & 1) return [22, 163, 74, 150];
+    if (f & 4) return [37, 99, 235, 170];
+    return [0, 0, 0, 0];
+  });
+
+  $("aKept").textContent = nS ? (kept / nS * 100).toFixed(1) + "%" : "—";
+  $("aOk").textContent = kept ? (ok / kept * 100).toFixed(1) + "%" : "—";
+  $("aNew").textContent = added.toLocaleString("ar");
+  $("aLost").textContent = lost.toLocaleString("ar");
+
+  const val = attackValue();
+  if (mode === "bright") {
+    $("attackLabel").innerHTML = "إزاحة السطوع: <b class=\"mono\">" + (val > 0 ? "+" : "") + val + "</b>";
+    const row = D.bright.find((r) => r.k === val);
+    setPill($("vDirect"), row ? row.direct : null);
+    setPill($("vRobust"), row ? row.robust : null);
+    $("attackNote").textContent = val % 2 === 0
+      ? "إزاحة زوجية: لا تغيّر أي LSB، والحاملات تتبع المتوسط، فتُقرأ مباشرة."
+      : "إزاحة فردية: تقلب LSB لكل القنوات، وتتغير مجموعة الحاملات لأن القيم المُقنّعة تتحرك، فتُعكس بالبحث قبل الاستخراج.";
+  } else {
+    $("attackLabel").innerHTML = "معامل التباين: <b class=\"mono\">×" + val.toFixed(2) + "</b>";
+    const row = D.contrast.find((r) => Math.abs(r.g - val) < 1e-6);
+    setPill($("vDirect"), row ? row.direct : null);
+    setPill($("vRobust"), null);
+    $("attackNote").textContent = "التباين حول المتوسط لا يغيّر الحاملات، لأن قيمها قريبة من المتوسط ولا تتغير بتقريب الضرب.";
+  }
+}
+
+function setMode(m) {
+  mode = m;
+  $("modeB").setAttribute("aria-pressed", m === "bright");
+  $("modeC").setAttribute("aria-pressed", m === "contrast");
+  if (m === "bright") { sliderEl.min = -32; sliderEl.max = 32; sliderEl.value = 0; }
+  else { sliderEl.min = 0; sliderEl.max = 8; sliderEl.value = 4; }
+  updateAttack();
+}
+$("modeB").addEventListener("click", () => setMode("bright"));
+$("modeC").addEventListener("click", () => setMode("contrast"));
+sliderEl.addEventListener("input", updateAttack);
+
+// ---------- ٣: حاسبة Hamming ----------
+function updateHamming() {
+  const b = [$("l1"), $("l2"), $("l3")].map((el) => (el.checked ? 1 : 0));
+  $("v1").textContent = b[0]; $("v2").textContent = b[1]; $("v3").textContent = b[2];
+  let s = 0;
+  for (let j = 0; j < 3; j++) if (b[j]) s ^= (j + 1);          // المتلازمة: XOR لمواضع البتات المضبوطة
+  const m = Number($("target").value);
+  const d = s ^ m;
+  const res = $("hamRes");
+  if (d === 0) {
+    res.innerHTML = "<p>المتلازمة <span class=\"mono\">" + s + "</span> تساوي البتين المطلوبين، فلا حاجة لأي تغيير.</p>"
+      + "<p class=\"muted\" style=\"margin-top:6px\">تبقى الحاملات الثلاث كما هي.</p>";
+    return;
+  }
+  const nb = b.slice(); nb[d - 1] ^= 1;
+  res.innerHTML = "<p>المتلازمة الحالية <span class=\"mono\">" + s + "</span>، والمطلوب <span class=\"mono\">" + m + "</span>.</p>"
+    + "<p style=\"margin-top:8px\">غيّر <strong>LSB الحاملة رقم " + d + "</strong> فقط.</p>"
+    + "<p class=\"muted\" style=\"margin-top:6px\">البتات بعد التغيير: <span class=\"mono\">" + nb.join(" ") + "</span>، والمتلازمة الجديدة <span class=\"mono\">" + (s ^ d) + "</span>.</p>";
+}
+["l1", "l2", "l3", "target"].forEach((id) => $(id).addEventListener("change", updateHamming));
+
+// ---------- ٤: جدول النطاقات ----------
+const yn = (v) => v === null ? "—" : (v ? "نعم" : "لا");
+$("bandBody").innerHTML = D.band.map((r) =>
+  "<tr class=\"" + (r.band === BAND ? "used" : "") + "\"><td class=\"mono\">±" + r.band + "</td>"
+  + "<td class=\"mono\">" + (r.carriers_pct === null ? "—" : r.carriers_pct.toFixed(2) + "%") + "</td>"
+  + "<td class=\"mono\">" + r.capacity + "</td>"
+  + "<td>" + yn(r.c110) + "</td><td>" + yn(r.c090) + "</td><td>" + yn(r.b_plus1) + "</td></tr>"
+).join("");
+
+// ---------- ٥: نتائج الهجمات ----------
+$("othersBody").innerHTML = D.others.map((r) =>
+  "<tr><td>" + r.name + "</td><td>" + (r.direct ? "نعم" : "لا") + "</td></tr>"
+).join("");
+const okB = D.bright.filter((r) => r.direct || r.robust).map((r) => r.k);
+$("brightSummary").textContent = okB.length === D.bright.length
+  ? "كل الإزاحات من " + Math.min(...okB) + " إلى +" + Math.max(...okB)
+  : okB.length + " من " + D.bright.length;
+const okC = D.contrast.filter((r) => r.direct).map((r) => r.g);
+$("contrastSummary").textContent = okC.length
+  ? "من " + Math.min(...okC).toFixed(2) + " إلى " + Math.max(...okC).toFixed(2)
+  : "لا شيء";
+
+setMode("bright");
+updateHamming();
+</script>

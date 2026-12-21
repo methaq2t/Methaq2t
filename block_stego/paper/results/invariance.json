@@ -1,0 +1,57 @@
+{
+ "L2_10": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 2,
+  "naive_flip_pct": 0.003985969387755102,
+  "naive_failures": 2
+ },
+ "L2_50": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 5,
+  "naive_flip_pct": 0.009964923469387755,
+  "naive_failures": 4
+ },
+ "L2_100": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 8,
+  "naive_flip_pct": 0.01594387755102041,
+  "naive_failures": 5
+ },
+ "L3_10": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 1,
+  "naive_flip_pct": 0.001992984693877551,
+  "naive_failures": 1
+ },
+ "L3_50": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 7,
+  "naive_flip_pct": 0.013950892857142858,
+  "naive_failures": 6
+ },
+ "L3_100": {
+  "blocks": 50176,
+  "images": 49,
+  "proposed_flips": 0,
+  "proposed_failures": 0,
+  "naive_flips": 7,
+  "naive_flip_pct": 0.013950892857142858,
+  "naive_failures": 6
+ },
+ "cover_agreement_pct": 73.55707908163265
+}

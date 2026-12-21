@@ -1,0 +1,608 @@
+<title>مختبر الإخفاء بالكتل</title>
+<meta name="claude:search" content="محاكاة تفاعلية بالعربية لإخفاء رسالة داخل صورة بطريقة البت الأقل أهمية LSB المعتمدة على تقسيم الصورة إلى كتل. تكتب رسالة وتختار حجم الكتلة والمستوى وحجم الصورة فترى الكتل الناعمة والخشنة والسعة وأماكن التغيير، وما الحلول حين تكون الرسالة أكبر من الصورة. مختبر steganography بلون كحلي مع أزرق سماوي ووردي.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, precise and calm
+   IDEA a lab slide: the cover image under a grid, each block a specimen that is smooth or textured
+   PICTURE the live image with its block grid, tinted by class, key order or amplified change
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff for smooth, signal pink #ff5c8a for textured, white ink
+   TYPE IBM Plex Sans Arabic 300 large + IBM Plex Sans Arabic, IBM Plex Mono for bits
+   LAYOUT laptop: title row with figures, image 60% beside controls; phone: title, image, sticky status, controls */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0f3052;--line:rgba(143,211,255,.22);--ink:#ffffff;--mute:#b5cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7be0b0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:12px}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,50px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+h2{font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p{margin:0}
+.lead{color:var(--mute);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border-top:1px solid var(--line);padding-top:8px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:600;white-space:nowrap}
+.kpi>span{color:var(--mute);font-size:13px}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-top:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;color:var(--mute);background:transparent;border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sky);color:var(--deep);font-weight:600}
+.seg button:hover:not([aria-pressed=true]){color:var(--ink);background:rgba(143,211,255,.1)}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.picbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:6px}
+.stage{background:var(--deep);border-radius:12px;padding:10px;border:1px solid var(--line)}
+#main{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;border-radius:6px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.pic{position:sticky;top:12px;align-self:start}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin:6px 0 14px;padding:0;list-style:none}
+.tips li{border-top:1px solid var(--line);padding-top:8px;font-size:15px;color:var(--mute)}
+.tips b{display:block;color:var(--ink)}
+.ctl{display:grid;gap:16px;align-content:start}
+.field{display:grid;gap:6px}
+.field>label,.lbl{font-size:14px;color:var(--mute)}
+textarea,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{height:118px;resize:vertical;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:14px;color:var(--ink);background:rgba(143,211,255,.12);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.btn:hover{background:rgba(143,211,255,.22)}
+.btn.hot{border-color:var(--pink);color:#ffd2de}
+.small{font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+.meter{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:16px;background:rgba(255,255,255,.06);border-radius:4px}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:4px;background:var(--sky)}
+.need{position:absolute;inset-block:-4px;width:2px;background:var(--pink)}
+.mrow .v{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mrow.on{color:var(--ink);font-weight:600}
+.status{border-radius:10px;padding:12px 14px;font-size:15px;border:1px solid var(--line)}
+.status.ok{background:rgba(123,224,176,.1);border-color:rgba(123,224,176,.45)}
+.status.bad{background:rgba(255,92,138,.12);border-color:rgba(255,92,138,.55)}
+#sticky{display:none}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:18px}
+.fit{background:var(--deep)}
+.levels{display:grid;gap:8px;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.opt .big{font-size:26px;font-weight:600;white-space:nowrap}
+.opt.off{opacity:.55}
+.opt .vis{height:86px;display:flex;align-items:flex-end;gap:6px}
+.dim{background:rgba(143,211,255,.25);border:1px solid var(--sky);border-radius:3px}
+.dim.new{background:rgba(255,92,138,.25);border-color:var(--pink)}
+.tile{flex:1;max-width:36px;height:46px;border:1px solid var(--sky);border-radius:3px;position:relative;overflow:hidden}
+.tile i{position:absolute;inset-inline:0;bottom:0;background:var(--pink)}
+.insp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.minis canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line);display:block}
+.minis figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.minis figure{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{color:var(--mute);font-weight:400}
+.bits{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+.bits em{font-style:normal;color:var(--deep);background:var(--pink);border-radius:2px;padding:0 1px}
+.num{font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.step svg{width:64px;height:64px}
+.step p{color:var(--mute);font-size:15px}
+.code{background:var(--deep)}
+.cmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+pre{margin:0;background:#04121f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13.5px/1.6 "IBM Plex Mono",monospace;direction:ltr;text-align:left;overflow-x:auto;color:#dbe9f6}
+.cmd p{font-size:14px;color:var(--mute);margin-bottom:6px}
+details{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details pre{margin-top:10px;max-height:70vh}
+@media(max-width:1000px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.top,.lab,.insp{grid-template-columns:minmax(0,1fr)}.pic{position:static}.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.cmds{grid-template-columns:minmax(0,1fr)}
+#sticky{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);font-size:14px}}
+@media(max-width:600px){.opts,.steps,.tips{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.mrow{grid-template-columns:6.4em minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .3s}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="band top">
+    <div>
+      <h1>مختبر الإخفاء بالكتل</h1>
+      <p class="lead">نقسم الصورة إلى كتل، ونخفي بتات الرسالة في <span dir="ltr">LSB</span> كل كتلة حسب نعومتها: الكتل الخشنة تحمل أكثر لأن العين لا تلاحظ التغيير فيها. اكتب رسالة، غيّر الحجم، وراقب هل تتسع.</p>
+    </div>
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><b id="kCap" class="num">–</b><span>سعة الصورة (بايت)</span></div>
+      <div class="kpi"><b id="kMsg" class="num">–</b><span>الرسالة بعد الضغط</span></div>
+      <div class="kpi"><b id="kFill" class="num">–</b><span>نسبة الامتلاء</span></div>
+      <div class="kpi"><b id="kPsnr" class="num">–</b><span>الجودة PSNR</span></div>
+    </div>
+  </header>
+
+  <div id="sticky"><span id="sTxt">…</span><span id="sPct" class="num"></span></div>
+
+  <main class="band lab">
+    <section class="pic">
+      <div class="picbar">
+        <div class="seg" id="view" role="group" aria-label="طريقة العرض">
+          <button data-v="cls" aria-pressed="true">التصنيف</button>
+          <button data-v="ord" aria-pressed="false">ترتيب الإخفاء</button>
+          <button data-v="diff" aria-pressed="false">أماكن التغيير</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="stage"><canvas id="main" aria-label="الصورة مقسّمة إلى كتل"></canvas></div>
+      <p class="cap" id="picCap">انقر أي كتلة لترى بكسلاتها قبل الإخفاء وبعده.</p>
+    </section>
+
+    <section class="ctl">
+      <div class="field">
+        <label for="msg">الرسالة</label>
+        <textarea id="msg" spellcheck="false"></textarea>
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <button class="btn" data-p="short">قصيرة</button>
+            <button class="btn" data-p="para">فقرة</button>
+            <button class="btn hot" data-p="huge">أكبر من الصورة</button>
+          </div>
+          <span class="small num" id="msgInfo"></span>
+        </div>
+      </div>
+      <div class="field"><span class="lbl">حجم الكتلة</span>
+        <div class="seg" id="blk" role="group" aria-label="حجم الكتلة">
+          <button data-v="4" aria-pressed="false">4×4</button><button data-v="8" aria-pressed="true">8×8</button><button data-v="16" aria-pressed="false">16×16</button>
+        </div>
+      </div>
+      <div class="field"><span class="lbl">المستوى (عدد البتات في كل قناة: ناعمة / خشنة)</span>
+        <div class="seg" id="lvl" role="group" aria-label="المستوى">
+          <button data-v="auto" aria-pressed="true">تلقائي</button><button data-v="1" aria-pressed="false">1 · آمن</button><button data-v="2" aria-pressed="false">2 · متوازن</button><button data-v="3" aria-pressed="false">3 · سعة عالية</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="scale">حجم الصورة: <b id="scaleTxt" class="num"></b></label>
+        <input type="range" id="scale" min="10" max="100" step="5" value="100">
+      </div>
+      <div class="field">
+        <label for="pw">كلمة السر (تحدد ترتيب الكتل وتشفّر الرسالة)</label>
+        <input type="text" id="pw" value="Sana@2026" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <span class="lbl">أو جرّب صورتك (تبقى في متصفحك ولا تُرفع)</span>
+        <div class="row"><label class="btn" for="file">اختر صورة…</label><button class="btn" id="reset">صورة القطة</button><span class="small" id="fileName"></span></div>
+        <input type="file" id="file" accept="image/*" class="vh">
+      </div>
+      <div class="meter" id="meter"></div>
+      <div class="status" id="status"></div>
+    </section>
+  </main>
+
+  <section class="band fit">
+    <div class="sec-head">
+      <div>
+        <h2>ماذا لو كانت الرسالة أكبر من الصورة؟</h2>
+        <p class="lead" id="fitLead"></p>
+      </div>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="band">
+    <div class="sec-head"><div><h2>داخل كتلة واحدة</h2><p class="lead" id="inspLead"></p></div></div>
+    <div class="insp">
+      <div class="minis">
+        <figure><canvas id="mBefore"></canvas><figcaption>قبل</figcaption></figure>
+        <figure><canvas id="mAfter"></canvas><figcaption>بعد</figcaption></figure>
+        <figure><canvas id="mDiff"></canvas><figcaption>الفرق مكبّراً ×40</figcaption></figure>
+      </div>
+      <div>
+        <div class="scroll"><table id="inspTable"></table></div>
+        <p class="small" style="margin-top:8px">البتات الملونة هي البتات الدنيا التي تحمل الرسالة. ما يُكتب فيها هو الرسالة بعد الضغط والتشفير، لذلك تبدو عشوائية.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band fit">
+    <h2 style="margin-bottom:18px">كيف يعمل النظام</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#8fd3ff" stroke-width="1.5"><rect x="4" y="10" width="56" height="44" rx="3"/><path d="M18 10v44M32 10v44M46 10v44M4 24.7h56M4 39.3h56"/></g></svg>
+        <div><h3>1. التقسيم</h3><p>نقسم الصورة إلى كتل مربعة (8×8 افتراضياً). الأطراف التي لا تكمل كتلة تبقى كما هي.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0a2540" stroke-width="1.5"><rect x="4" y="10" width="14" height="14.7" fill="#8fd3ff"/><rect x="18" y="10" width="14" height="14.7" fill="#ff5c8a"/><rect x="32" y="10" width="14" height="14.7" fill="#ff5c8a"/><rect x="46" y="10" width="14" height="14.7" fill="#8fd3ff"/><rect x="4" y="24.7" width="14" height="14.7" fill="#ff5c8a"/><rect x="18" y="24.7" width="14" height="14.7" fill="#8fd3ff"/><rect x="32" y="24.7" width="14" height="14.7" fill="#ff5c8a"/><rect x="46" y="24.7" width="14" height="14.7" fill="#ff5c8a"/><rect x="4" y="39.3" width="14" height="14.7" fill="#8fd3ff"/><rect x="18" y="39.3" width="14" height="14.7" fill="#8fd3ff"/><rect x="32" y="39.3" width="14" height="14.7" fill="#ff5c8a"/><rect x="46" y="39.3" width="14" height="14.7" fill="#8fd3ff"/></g></svg>
+        <div><h3>2. التصنيف</h3><p>نحسب الانحراف المعياري σ للإضاءة في كل كتلة من البتات العليا فقط. إذا كان σ ≥ 8 فالكتلة خشنة، وإلا فهي ناعمة. لأننا لا نغيّر البتات العليا، يبقى التصنيف نفسه بعد الإخفاء، فيعيد المستخرج حسابه بدقة.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="40" width="12" height="16" fill="#8fd3ff"/><rect x="26" y="28" width="12" height="28" fill="#8fd3ff"/><rect x="46" y="12" width="12" height="44" fill="#8fd3ff"/><path d="M2 33h60" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="4 3"/></svg>
+        <div><h3>3. السعة والمستوى</h3><p>السعة = مجموع (بتات كل كتلة × عدد بكسلاتها × 3 قنوات). نختار أقل مستوى يكفي الرسالة، لأنه يعطي أعلى جودة.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#8fd3ff" stroke-width="1.2" opacity=".5"><rect x="4" y="10" width="56" height="44" rx="3"/></g><path d="M45 18L13 32L52 46L24 47" fill="none" stroke="#ff5c8a" stroke-width="2"/><g fill="#ffffff"><circle cx="45" cy="18" r="4"/><circle cx="13" cy="32" r="4"/><circle cx="52" cy="46" r="4"/><circle cx="24" cy="47" r="4"/></g></svg>
+        <div><h3>4. الترتيب بالمفتاح</h3><p>كلمة السر تخلط ترتيب الكتل، فمن لا يعرفها لا يعرف من أين تبدأ الرسالة.</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#8fd3ff"><rect x="4" y="14" width="10" height="10"/><rect x="16" y="14" width="10" height="10"/><rect x="28" y="14" width="10" height="10"/></g><path d="M42 19h10m-4-4 4 4-4 4" stroke="#ffffff" stroke-width="2" fill="none"/><g fill="#ff5c8a"><rect x="4" y="40" width="6" height="10"/><rect x="13" y="40" width="6" height="10" opacity=".5"/><rect x="22" y="40" width="6" height="10"/><rect x="31" y="40" width="6" height="10"/><rect x="40" y="40" width="6" height="10" opacity=".5"/><rect x="49" y="40" width="6" height="10" opacity=".5"/></g></svg>
+        <div><h3>5. الضغط والتشفير</h3><p>نضغط الرسالة إذا صغّرها الضغط فعلاً. نشفّرها بمفتاح مشتق من كلمة السر، ونضيف 24 بايت فيها ملح ورأس (الطول والجزء وبصمة SHA-256).</p></div></div>
+      <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><g font-family="IBM Plex Mono,monospace" font-size="9" text-anchor="middle"><rect x="2" y="24" width="60" height="16" rx="2" fill="none" stroke="#8fd3ff"/><text x="7" y="35" fill="#8fd3ff">1</text><text x="14.5" y="35" fill="#8fd3ff">0</text><text x="22" y="35" fill="#8fd3ff">0</text><text x="29.5" y="35" fill="#8fd3ff">1</text><text x="37" y="35" fill="#8fd3ff">0</text><text x="44.5" y="35" fill="#8fd3ff">1</text><rect x="48" y="25" width="13" height="14" fill="#ff5c8a"/><text x="52" y="35" fill="#0a2540">1</text><text x="58" y="35" fill="#0a2540">0</text></g></svg>
+        <div><h3>6. الكتابة في البتات الدنيا</h3><p>نستبدل آخر بت أو بتين أو ثلاثة من كل قناة. أقصى تغيير ±1 أو ±3 أو ±7 من 255، ولا تراه العين.</p></div></div>
+    </div>
+  </section>
+
+  <section class="band code">
+    <h2>الكود بلغة بايثون</h2>
+    <p class="lead" style="margin-bottom:16px">البرنامج <span dir="ltr">block_stego.py</span> يحتاج <span dir="ltr">numpy</span> و<span dir="ltr">opencv-python</span>، وأمر المحاكاة يحتاج <span dir="ltr">matplotlib</span> أيضاً. احفظ الناتج بصيغة PNG دائماً، لأن JPG يتلف البتات الدنيا.</p>
+    <div class="cmds">
+      <div class="cmd"><p>كم تتسع الصورة؟</p><pre>python block_stego.py capacity cover.png</pre></div>
+      <div class="cmd"><p>هل تتسع رسالتي؟ وما الحلول إن لم تتسع؟</p><pre>python block_stego.py plan cover.png --file msg.txt</pre></div>
+      <div class="cmd"><p>إخفاء (يُكبِّر الصورة تلقائياً إذا لزم)</p><pre>python block_stego.py embed cover.png out.png --file msg.txt --password "Sana@2026" --resize</pre></div>
+      <div class="cmd"><p>رسالة كبيرة على عدة صور</p><pre>python block_stego.py split a.png b.png c.png --file msg.txt --password "Sana@2026" --out-dir parts</pre></div>
+      <div class="cmd"><p>الاستخراج (صورة واحدة أو كل الأجزاء بأي ترتيب)</p><pre>python block_stego.py extract parts/*.png --password "Sana@2026"</pre></div>
+      <div class="cmd"><p>محاكاة خطوة بخطوة مع لوحة صور</p><pre>python block_stego.py simulate cover.png --text "رسالتي" --password "Sana@2026"</pre></div>
+    </div>
+    <details>
+      <summary>الكود الكامل: block_stego.py ({{CODE_LINES}} سطراً)</summary>
+      <div class="row" style="margin-top:10px"><button class="btn" id="copy">نسخ الكود</button><span class="small" id="copyMsg"></span></div>
+      <pre id="src">{{CODE}}</pre>
+    </details>
+  </section>
+</div>
+
+<script>
+{
+const IMG_SRC = "{{IMG}}";
+const OVERHEAD = 24, T = 8;
+const LEVELS = {1: [1, 1], 2: [1, 2], 3: [2, 3]};
+const NAMES = {1: "آمن", 2: "متوازن", 3: "سعة عالية"};
+const MAXCH = {1: 1, 2: 3, 3: 7};
+const SKY = [143, 211, 255], PINK = [255, 92, 138];
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const dim = (w, h) => `<span dir="ltr">${w}×${h}</span>`;
+
+const st = {block: 8, level: "auto", scale: 100, view: "cls", sel: null};
+let base = null, cur = null, cls = null, stored = null, emb = null, caps = null, ord = null;
+let upTicket = 0, upscaleRes = null;
+
+const PARA = "إخفاء المعلومات فن إخفاء رسالة داخل وسيط يبدو عادياً، مثل صورة، بحيث لا يشك أحد في وجودها أصلاً. في طريقة البت الأقل أهمية نستبدل آخر بت من قيمة كل لون ببتات الرسالة، فيتغير اللون بمقدار واحد من 255 ولا تراه العين. وفي النظام المعتمد على الكتل نقسم الصورة إلى مربعات، فنضع بتات أكثر في المربعات الخشنة التي تخفي التغيير، وبتاً واحداً في المربعات الناعمة. ترتيب الكتل يُخلط بكلمة السر، والرسالة تُضغط وتُشفّر قبل الإخفاء، ويضاف إليها رأس صغير فيه طولها وبصمة تتحقق من سلامتها عند الاستخراج.";
+const SHORT = "اجتماع الفريق الساعة الثامنة مساءً في القاعة الكبرى.";
+
+function hash32(str) {
+  let h = 2166136261 >>> 0;
+  for (const c of new TextEncoder().encode(str)) { h ^= c; h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function longText(n) {
+  const L = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي", r = rng(7), out = [];
+  let len = 0;
+  while (len < n) { let w = ""; const k = 2 + Math.floor(r() * 6); for (let i = 0; i < k; i++) w += L[Math.floor(r() * L.length)]; w += r() < .08 ? ". " : " "; out.push(w); len += w.length; }
+  return out.join("").slice(0, n);
+}
+
+/* ---------- الصورة ---------- */
+function loadImage(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+function pixelsOf(im, maxW) {
+  let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+  if (maxW && w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(im, 0, 0, w, h);
+  return {w, h, data: x.getImageData(0, 0, w, h).data, el: c};
+}
+function scaled(img, f) {
+  if (f === 1) return img;
+  const w = Math.max(4, Math.round(img.w * f)), h = Math.max(4, Math.round(img.h * f));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d", {willReadFrequently: true}); x.imageSmoothingQuality = "high"; x.drawImage(img.el, 0, 0, w, h);
+  return {w, h, data: x.getImageData(0, 0, w, h).data, el: c};
+}
+
+/* ---------- التصنيف والسعة (مطابق لكود بايثون) ---------- */
+function classify(img, block) {
+  const {w, h, data} = img, nbx = Math.floor(w / block), nby = Math.floor(h / block), n = block * block;
+  const tex = new Uint8Array(nbx * nby), sig = new Float32Array(nbx * nby);
+  for (let by = 0; by < nby; by++) for (let bx = 0; bx < nbx; bx++) {
+    let s = 0, q = 0;
+    for (let dy = 0; dy < block; dy++) {
+      let p = ((by * block + dy) * w + bx * block) * 4;
+      for (let dx = 0; dx < block; dx++, p += 4) {
+        const g = (29 * (data[p + 2] & 248) + 150 * (data[p + 1] & 248) + 77 * (data[p] & 248)) >> 8;
+        s += g; q += g * g;
+      }
+    }
+    const k = by * nbx + bx, v = n * q - s * s;
+    tex[k] = v >= T * T * n * n ? 1 : 0; sig[k] = Math.sqrt(Math.max(0, v)) / n;
+  }
+  return {nbx, nby, tex, sig};
+}
+function capBytes(c, block, lv) {
+  const [a, b] = LEVELS[lv]; let bits = 0;
+  for (const t of c.tex) bits += t ? b : a;
+  return Math.max(0, Math.floor(bits * block * block * 3 / 8) - OVERHEAD);
+}
+
+/* ---------- الرسالة ---------- */
+async function deflate(bytes) {
+  try {
+    const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate"));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  } catch (e) { return null; }
+}
+async function prepare(text) {
+  const raw = new TextEncoder().encode(text);
+  const z = raw.length ? await deflate(raw) : null;
+  const useZ = z && z.length < raw.length;
+  return {raw: raw.length, chars: [...text].length, data: useZ ? z : raw, z: !!useZ};
+}
+function payload(data, pw, z) {
+  const out = new Uint8Array(OVERHEAD + data.length), r = rng(hash32("salt|" + pw + "|" + data.length));
+  for (let i = 0; i < 8; i++) out[i] = Math.floor(r() * 256);
+  const hd = [1, z ? 1 : 0, 1, 1], len = data.length, fp = hash32(String(len) + pw);
+  hd.forEach((v, i) => out[8 + i] = v);
+  for (let i = 0; i < 4; i++) { out[12 + i] = (hash32(pw) >>> (24 - 8 * i)) & 255; out[16 + i] = (len >>> (24 - 8 * i)) & 255; out[20 + i] = (fp >>> (24 - 8 * i)) & 255; }
+  out.set(data, OVERHEAD);
+  const ks = rng(hash32("ks|" + pw + "|" + out[0]));
+  for (let i = 8; i < out.length; i++) out[i] ^= Math.floor(ks() * 256);
+  return out;
+}
+function keyOrder(n, pw) {
+  const o = Array.from({length: n}, (_, i) => i), r = rng(hash32("order|" + pw));
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+function embed(img, c, block, lv, pay, order) {
+  const out = new Uint8ClampedArray(img.data), w = img.w, [a, b] = LEVELS[lv];
+  const total = pay.length * 8, rank = new Int32Array(c.nbx * c.nby).fill(-1);
+  let pos = 0, used = 0;
+  const bit = i => i < total ? (pay[i >> 3] >> (7 - (i & 7))) & 1 : 0;
+  for (const k of order) {
+    if (pos >= total) break;
+    rank[k] = used++;
+    const nb = c.tex[k] ? b : a, mask = (1 << nb) - 1, by = Math.floor(k / c.nbx), bx = k % c.nbx;
+    for (let dy = 0; dy < block && pos < total; dy++) for (let dx = 0; dx < block && pos < total; dx++) {
+      const p = ((by * block + dy) * w + bx * block + dx) * 4;
+      for (const ch of [2, 1, 0]) {
+        if (pos >= total) break;
+        let v = 0; for (let t = 0; t < nb; t++) v = (v << 1) | bit(pos++);
+        out[p + ch] = (out[p + ch] & (255 ^ mask)) | v;
+      }
+    }
+  }
+  let se = 0, mx = 0;
+  for (let i = 0; i < out.length; i += 4) for (let ch = 0; ch < 3; ch++) { const d = out[i + ch] - img.data[i + ch]; se += d * d; if (Math.abs(d) > mx) mx = Math.abs(d); }
+  const mse = se / (img.w * img.h * 3);
+  return {out, rank, used, max: mx, psnr: mse === 0 ? Infinity : 10 * Math.log10(255 * 255 / mse)};
+}
+
+/* ---------- الحساب ---------- */
+function targetLevel() { return st.level === "auto" ? 2 : +st.level; }
+function chooseLevel() {
+  const need = stored.data.length;
+  if (st.level !== "auto") return need <= caps[+st.level] ? +st.level : null;
+  for (const lv of [1, 2]) if (need <= caps[lv]) return lv;
+  return null;
+}
+function recompute() {
+  cur = scaled(base, st.scale / 100);
+  cls = classify(cur, st.block);
+  caps = {1: capBytes(cls, st.block, 1), 2: capBytes(cls, st.block, 2), 3: capBytes(cls, st.block, 3)};
+  ord = keyOrder(cls.nbx * cls.nby, $("#pw").value);
+  const lv = stored ? chooseLevel() : null;
+  emb = lv ? Object.assign(embed(cur, cls, st.block, lv, payload(stored.data, $("#pw").value, stored.z), ord), {level: lv}) : null;
+  if (st.sel === null || st.sel >= cls.nbx * cls.nby) st.sel = ord[0] ?? 0;
+  upscaleRes = null;
+  render();
+  scheduleUpscale();
+}
+
+/* ---------- التكبير (يقيس السعة فعلياً بعد التكبير) ---------- */
+function scheduleUpscale() {
+  const t = ++upTicket, lv = targetLevel();
+  if (!stored || stored.data.length <= caps[lv]) return;
+  setTimeout(() => {
+    if (t !== upTicket) return;
+    const need = stored.data.length, have = Math.max(1, (caps[lv] + OVERHEAD) * 8);
+    let s = Math.max(1.05, Math.sqrt((need + OVERHEAD) * 8 / have)), res = null;
+    while (s <= 8) {
+      const w = Math.ceil(cur.w * s), h = Math.ceil(cur.h * s);
+      if (w * h > 24e6) break;
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d", {willReadFrequently: true}); x.imageSmoothingQuality = "high"; x.drawImage(cur.el, 0, 0, w, h);
+      const big = {w, h, data: x.getImageData(0, 0, w, h).data};
+      if (capBytes(classify(big, st.block), st.block, lv) >= need) { res = {s, w, h}; break; }
+      s *= 1.05;
+    }
+    if (t !== upTicket) return;
+    upscaleRes = res || {fail: true};
+    renderOpts();
+  }, 60);
+}
+
+/* ---------- الرسم ---------- */
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+function drawMain() {
+  const cv = $("#main"), {w, h} = cur, B = st.block;
+  const ups = Math.max(1, Math.min(8, Math.floor(900 / w)));
+  cv.width = w * ups; cv.height = h * ups;
+  const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
+  const id = new ImageData(w, h), d = id.data, src = cur.data;
+  if (st.view === "diff") {
+    const out = emb ? emb.out : src, mx = emb ? Math.max(1, emb.max) : 1;
+    for (let i = 0; i < d.length; i += 4) {
+      const m = Math.max(Math.abs(out[i] - src[i]), Math.abs(out[i + 1] - src[i + 1]), Math.abs(out[i + 2] - src[i + 2])) / mx;
+      const c = m ? mix([60, 30, 70], PINK, m) : [7, 26, 46];
+      d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+    }
+  } else if (st.view === "ord") {
+    for (let i = 0; i < d.length; i += 4) { const g = (src[i] * .3 + src[i + 1] * .59 + src[i + 2] * .11) * .42; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; }
+  } else d.set(src);
+  const tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h; tmp.getContext("2d").putImageData(id, 0, 0);
+  x.drawImage(tmp, 0, 0, w * ups, h * ups);
+  const S = B * ups;
+  for (let k = 0; k < cls.nbx * cls.nby; k++) {
+    const bx = k % cls.nbx, by = Math.floor(k / cls.nbx);
+    if (st.view === "cls") { x.fillStyle = cls.tex[k] ? "rgba(255,92,138,.42)" : "rgba(143,211,255,.40)"; x.fillRect(bx * S, by * S, S, S); }
+    else if (st.view === "ord" && emb && emb.rank[k] >= 0) {
+      const c = mix(SKY, PINK, emb.used > 1 ? emb.rank[k] / (emb.used - 1) : 0);
+      x.fillStyle = `rgba(${c},.85)`; x.fillRect(bx * S, by * S, S, S);
+    }
+  }
+  if (S >= 6) {
+    x.strokeStyle = "rgba(255,255,255,.16)"; x.lineWidth = 1; x.beginPath();
+    for (let i = 0; i <= cls.nbx; i++) { x.moveTo(i * S + .5, 0); x.lineTo(i * S + .5, cls.nby * S); }
+    for (let j = 0; j <= cls.nby; j++) { x.moveTo(0, j * S + .5); x.lineTo(cls.nbx * S, j * S + .5); }
+    x.stroke();
+  }
+  if (st.view === "ord" && ord.length) {
+    const f = ord[0]; x.strokeStyle = "#ffffff"; x.lineWidth = Math.max(2, ups);
+    x.strokeRect((f % cls.nbx) * S, Math.floor(f / cls.nbx) * S, S, S);
+  }
+  const k = st.sel, sx = (k % cls.nbx) * S, sy = Math.floor(k / cls.nbx) * S;
+  x.lineWidth = Math.max(2, ups); x.strokeStyle = "#ffffff"; x.setLineDash([4, 3]); x.strokeRect(sx - 1, sy - 1, S + 2, S + 2); x.setLineDash([]);
+}
+function legend() {
+  const sw = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
+  const n = cls.nbx * cls.nby, nt = cls.tex.reduce((a, b) => a + b, 0);
+  $("#legend").innerHTML = st.view === "cls"
+    ? sw("rgba(143,211,255,.8)", `ناعمة ${fmt(n - nt)}`) + sw("rgba(255,92,138,.85)", `خشنة ${fmt(nt)}`)
+    : st.view === "ord" ? sw("var(--sky)", "أول الرسالة") + sw("var(--pink)", "آخرها") + sw("transparent;outline:2px solid #fff", "الكتلة الأولى")
+    : sw("var(--pink)", "تغيّرت") + sw("#071a2e;outline:1px solid var(--line)", "لم تتغير");
+  const extraY = cur.h - cls.nby * st.block, extraX = cur.w - cls.nbx * st.block;
+  $("#picCap").innerHTML = `${dim(cur.w, cur.h)} بكسل ← ${dim(cls.nbx, cls.nby)} = ${fmt(n)} كتلة` +
+    (extraX || extraY ? ` (أطراف بلا إخفاء: ${extraX} عمود و${extraY} صف)` : "") + ". انقر أي كتلة لترى بكسلاتها.";
+}
+function render() {
+  drawMain(); legend();
+  const lv = emb ? emb.level : targetLevel(), need = stored ? stored.data.length : 0, cap = caps[lv];
+  $("#kCap").textContent = fmt(cap);
+  $("#kMsg").textContent = stored ? fmt(need) : "–";
+  $("#kFill").textContent = cap ? Math.round(need / cap * 100) + "%" : "–";
+  $("#kPsnr").innerHTML = emb ? `<span dir="ltr">${isFinite(emb.psnr) ? emb.psnr.toFixed(1) + " dB" : "∞"}</span>` : "–";
+  if (stored) $("#msgInfo").textContent = `${fmt(stored.chars)} حرفاً · ${fmt(stored.raw)} بايت` + (stored.z ? ` ← ${fmt(need)} بعد الضغط` : " (الضغط لا يفيد)");
+  const top = Math.max(caps[3], need) || 1;
+  $("#meter").innerHTML = `<span class="lbl">السعة في كل مستوى، والخط الوردي حجم الرسالة</span>` + [1, 2, 3].map(l =>
+    `<div class="mrow${l === lv ? " on" : ""}"><span>${l} · ${NAMES[l]}</span><div class="track"><div class="fill" style="width:${caps[l] / top * 100}%;background:${need <= caps[l] ? "var(--sky)" : "rgba(143,211,255,.35)"}"></div><div class="need" style="inset-inline-start:${Math.min(need / top, 1) * 100}%"></div></div><span class="v">${fmt(caps[l])}</span></div>`).join("");
+  const s = $("#status");
+  if (emb) {
+    s.className = "status ok";
+    s.innerHTML = `تتسع الرسالة في <b>المستوى ${emb.level} (${NAMES[emb.level]})</b>${st.level === "auto" ? "، وهو أقل مستوى يكفي" : ""}. استُخدمت ${fmt(emb.used)} كتلة من ${fmt(cls.nbx * cls.nby)}، وأقصى تغيير ±${emb.max}.`;
+  } else {
+    s.className = "status bad";
+    s.innerHTML = `<b>الرسالة أكبر من الصورة</b> ${st.level === "auto" ? "حتى المستوى 2" : "في المستوى " + st.level}: تحتاج ${fmt(need)} بايت والمتاح ${fmt(caps[targetLevel()])}. انظر الحلول في الأسفل.`;
+  }
+  $("#sTxt").textContent = emb ? `تتسع · المستوى ${emb.level}` : "لا تتسع";
+  $("#sPct").textContent = cap ? `${fmt(need)} / ${fmt(cap)} بايت` : "";
+  $("#sticky").style.color = emb ? "var(--ok)" : "var(--pink)";
+  renderOpts(); inspect();
+}
+function renderOpts() {
+  const need = stored ? stored.data.length : 0, lv = targetLevel(), fits = !!emb;
+  $("#fitLead").textContent = fits
+    ? "رسالتك تتسع الآن. حين لا تتسع، يجرّب البرنامج هذه الحلول بالترتيب، من الأقل ضرراً بالصورة إلى الأكثر:"
+    : `ينقص ${fmt(need - caps[lv])} بايت. يجرّب البرنامج الحلول بهذا الترتيب، من الأقل ضرراً بالصورة إلى الأكثر.`;
+  const top = Math.max(caps[3], need) || 1;
+  $("#levels").innerHTML = [1, 2, 3].map(l => `<div class="mrow"><span>${l} · ${NAMES[l]}</span><div class="track"><div class="fill" style="width:${caps[l] / top * 100}%;background:${need <= caps[l] ? "var(--sky)" : "rgba(143,211,255,.35)"}"></div><div class="need" style="inset-inline-start:${Math.min(need / top, 1) * 100}%"></div></div><span class="v">${need <= caps[l] ? "يكفي" : "لا يكفي"} · ±${MAXCH[l]}</span></div>`).join("");
+  const opt = (on, title, big, body, vis = "") => `<div class="opt${on ? "" : " off"}"><h3>${title}</h3>${vis}<div class="big num">${big}</div><p class="small">${body}</p></div>`;
+  const zTxt = stored && stored.z ? `الضغط مستعمل أصلاً: ${fmt(stored.raw)} ← ${fmt(need)} بايت.` : "الضغط لا يفيد هذه الرسالة.";
+  const o1 = st.level === "auto" && need <= caps[3] && !fits
+    ? opt(true, "1. رفع المستوى إلى 3", fmt(caps[3]), `بايت تكفي الرسالة، لكن التغيير يصل إلى ±7. ${zTxt}`)
+    : opt(!fits, "1. الضغط ورفع المستوى", fits ? "غير مطلوب" : need <= caps[3] ? "المستوى 3" : "لا يكفي", fits ? zTxt : need <= caps[3] ? `اختر المستوى 3: سعته ${fmt(caps[3])} بايت.` : `حتى المستوى 3 سعته ${fmt(caps[3])} بايت فقط. ${zTxt}`);
+  let o2;
+  if (fits) o2 = opt(false, "2. تكبير الصورة", "غير مطلوب", "التكبير يزيد عدد الكتل فتزيد السعة تقريباً بمربع معامل التكبير.");
+  else if (!upscaleRes) o2 = opt(true, "2. تكبير الصورة", "…", "نجرّب معاملات تكبير ونقيس السعة الفعلية بعد كل تكبير.");
+  else if (upscaleRes.fail) o2 = opt(true, "2. تكبير الصورة", "لا يكفي", "حتى ×8 لا تتسع الرسالة. استعمل التقسيم.");
+  else {
+    const r = upscaleRes, k = 76 / Math.max(r.h, r.w * .6);
+    o2 = opt(true, "2. تكبير الصورة", `×${r.s.toFixed(2)}`, `من ${dim(cur.w, cur.h)} إلى ${dim(r.w, r.h)} بكسل، بالمستوى ${lv}. التكبير يُنعّم الكتل قليلاً، لذلك نقيس ولا نكتفي بالحساب. في بايثون: الخيار <span dir="ltr">--resize</span>.`,
+      `<div class="vis"><div class="dim" style="width:${cur.w * k}px;height:${cur.h * k}px"></div><div class="dim new" style="width:${r.w * k}px;height:${r.h * k}px"></div></div>`);
+  }
+  const per = caps[lv], parts = per > 0 ? Math.ceil(need / per) : Infinity;
+  let o3;
+  if (fits) o3 = opt(false, "3. التقسيم على عدة صور", "غير مطلوب", "كل جزء يحمل رقمه وعدد الأجزاء ومعرّف الرسالة، فتُجمع بأي ترتيب.");
+  else if (!isFinite(parts) || parts > 255) o3 = opt(true, "3. التقسيم على عدة صور", "كثير جداً", "الصورة صغيرة جداً. اختر صوراً أكبر.");
+  else {
+    const tiles = Array.from({length: Math.min(parts, 8)}, (_, i) => `<div class="tile"><i style="height:${Math.min(1, (need - i * per) / per) * 100}%"></i></div>`).join("");
+    o3 = opt(true, "3. التقسيم على عدة صور", `${parts} صور`, `بالحجم والتفاصيل نفسها تقريباً، بالمستوى ${lv}. في بايثون: الأمر <span dir="ltr">split</span>، والاستخراج يحتاج كل الأجزاء.`, `<div class="vis">${tiles}${parts > 8 ? "<span class=small>…</span>" : ""}</div>`);
+  }
+  const cut = need - caps[lv], ratio = stored && stored.raw ? need / stored.raw : 1;
+  const o4 = opt(!fits, "4. اختصار الرسالة", fits ? "غير مطلوب" : fmt(cut), fits ? "أو اختيار صورة أكبر أو أغنى بالتفاصيل." : `بايت يجب حذفها بعد الضغط، أي نحو ${fmt(cut / ratio / 2)} حرف عربي. أو اختر صورة أكبر أو أغنى بالتفاصيل.`);
+  $("#opts").innerHTML = fits
+    ? `<div style="grid-column:1/-1"><ul class="tips"><li><b>1. الضغط ورفع المستوى</b>المستوى 3 يتسع ${fmt(caps[3])} بايت، والتغيير يصل إلى ±7.</li><li><b>2. تكبير الصورة</b>كتل أكثر تعني سعة أكبر، تقريباً بمربع معامل التكبير.</li><li><b>3. التقسيم على عدة صور</b>كل جزء يحمل رقمه ومعرّف الرسالة، فتُجمع الأجزاء بأي ترتيب.</li><li><b>4. اختصار الرسالة</b>أو اختيار صورة أكبر أو أغنى بالتفاصيل.</li></ul><button class="btn hot" id="tryHuge">جرّب رسالة أكبر من الصورة</button></div>`
+    : o1 + o2 + o3 + o4;
+  const th = $("#tryHuge"); if (th) th.onclick = () => document.querySelector("[data-p=huge]").click();
+}
+function inspect() {
+  const k = st.sel, B = st.block, bx = k % cls.nbx, by = Math.floor(k / cls.nbx), lv = emb ? emb.level : targetLevel();
+  const nb = cls.tex[k] ? LEVELS[lv][1] : LEVELS[lv][0], rank = emb ? emb.rank[k] : -1;
+  $("#inspLead").innerHTML = `الكتلة (${bx}، ${by}) <b>${cls.tex[k] ? "خشنة" : "ناعمة"}</b>، σ = ${cls.sig[k].toFixed(1)}، تحمل ${nb} بت في كل قناة بالمستوى ${lv}. ` +
+    (rank >= 0 ? `ترتيبها في المفتاح ${fmt(rank + 1)}، وقد كُتبت فيها بتات من الرسالة.` : emb ? "لم تصلها الرسالة، فبقيت كما هي." : "لم يُكتب شيء لأن الرسالة لا تتسع.");
+  const after = emb ? emb.out : cur.data, src = cur.data;
+  const fill = (id, f) => {
+    const c = $(id); c.width = B; c.height = B; const im = new ImageData(B, B);
+    for (let dy = 0; dy < B; dy++) for (let dx = 0; dx < B; dx++) {
+      const p = ((by * B + dy) * cur.w + bx * B + dx) * 4, q = (dy * B + dx) * 4, v = f(p);
+      im.data[q] = v[0]; im.data[q + 1] = v[1]; im.data[q + 2] = v[2]; im.data[q + 3] = 255;
+    }
+    c.getContext("2d").putImageData(im, 0, 0);
+  };
+  fill("#mBefore", p => [src[p], src[p + 1], src[p + 2]]);
+  fill("#mAfter", p => [after[p], after[p + 1], after[p + 2]]);
+  fill("#mDiff", p => [0, 1, 2].map(i => Math.min(255, 128 + (after[p + i] - src[p + i]) * 40)));
+  const b2 = (v, n) => { const s = v.toString(2).padStart(8, "0"); return `<span class="bits">${s.slice(0, 8 - n)}<em>${s.slice(8 - n)}</em></span>`; };
+  let rows = "";
+  for (let i = 0; i < 2; i++) {
+    const x0 = bx * B + i, y0 = by * B, p = (y0 * cur.w + x0) * 4;
+    [["B", 2, "أزرق"], ["G", 1, "أخضر"], ["R", 0, "أحمر"]].forEach(([n, ch, ar]) => {
+      const a = src[p + ch], b = after[p + ch], d = b - a;
+      rows += `<tr><td class="num">(${x0}، ${y0})</td><td>${ar}</td><td class="num">${a} ${b2(a, nb)}</td><td class="num">${b} ${b2(b, nb)}</td><td class="num" dir="ltr" style="text-align:end">${d > 0 ? "+" : ""}${d}</td></tr>`;
+    });
+  }
+  $("#inspTable").innerHTML = `<thead><tr><th>البكسل</th><th>القناة</th><th>قبل</th><th>بعد</th><th>التغيير</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---------- التحكم ---------- */
+function seg(id, key, cb) {
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    st[key] = key === "block" ? +b.dataset.v : b.dataset.v; cb();
+  });
+}
+seg("#view", "view", () => { drawMain(); legend(); });
+seg("#blk", "block", () => { st.sel = null; recompute(); });
+seg("#lvl", "level", recompute);
+let msgT = 0;
+async function onMsg() { const t = ++msgT; const s = await prepare($("#msg").value); if (t !== msgT) return; stored = s; recompute(); }
+$("#msg").addEventListener("input", () => { clearTimeout(onMsg.t); onMsg.t = setTimeout(onMsg, 250); });
+document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => {
+  $("#msg").value = b.dataset.p === "short" ? SHORT : b.dataset.p === "para" ? PARA : longText(160000); onMsg();
+}));
+$("#scale").addEventListener("input", e => { st.scale = +e.target.value; $("#scaleTxt").innerHTML = `<span dir="ltr">${st.scale}%</span> (${dim(Math.round(base.w * st.scale / 100), Math.round(base.h * st.scale / 100))})`; clearTimeout(recompute.t); recompute.t = setTimeout(recompute, 60); });
+$("#pw").addEventListener("input", () => { clearTimeout(recompute.p); recompute.p = setTimeout(() => { st.sel = null; recompute(); }, 200); });
+$("#main").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const bx = Math.floor((e.clientX - r.left) / r.width * cur.w / st.block), by = Math.floor((e.clientY - r.top) / r.height * cur.h / st.block);
+  if (bx < 0 || by < 0 || bx >= cls.nbx || by >= cls.nby) return;
+  st.sel = by * cls.nbx + bx; drawMain(); inspect();
+});
+$("#file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  try { base = pixelsOf(await loadImage(url), 1200); st.sel = null; $("#fileName").textContent = f.name; $("#scale").dispatchEvent(new Event("input")); }
+  catch (err) { $("#picCap").textContent = "تعذّر فتح هذه الصورة."; }
+  finally { URL.revokeObjectURL(url); }
+});
+$("#reset").addEventListener("click", async () => { base = pixelsOf(await loadImage(IMG_SRC)); st.sel = null; $("#fileName").textContent = ""; $("#file").value = ""; $("#scale").dispatchEvent(new Event("input")); });
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#src").textContent); $("#copyMsg").textContent = "نُسخ الكود."; }
+  catch (e) { $("#copyMsg").textContent = "تعذّر النسخ هنا، حدّد النص وانسخه يدوياً."; }
+});
+(async () => {
+  base = pixelsOf(await loadImage(IMG_SRC));
+  $("#scaleTxt").innerHTML = `<span dir="ltr">100%</span> (${dim(base.w, base.h)})`;
+  $("#msg").value = PARA;
+  stored = await prepare(PARA);
+  recompute();
+  window.__blockSim = {caps: () => { const r = {}; for (const b of [4, 8, 16]) { const c = classify(base, b); r[b] = [1, 2, 3].map(l => capBytes(c, b, l)); } return r; }};
+})();
+}
+</script>

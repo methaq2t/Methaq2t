@@ -1,0 +1,13 @@
+step     1 | bce 0.6931 | bit-acc  50.0% | img-mse 2.40e-03 |     0s
+step   500 | bce 0.6932 | bit-acc  49.4% | img-mse 6.57e-08 |    81s
+step  1000 | bce 0.6929 | bit-acc  51.4% | img-mse 1.92e-08 |   158s
+step  1500 | bce 0.6933 | bit-acc  49.7% | img-mse 1.09e-08 |   240s
+step  2000 | bce 0.6932 | bit-acc  49.5% | img-mse 7.41e-09 |   321s
+step  2500 | bce 0.6931 | bit-acc  50.1% | img-mse 6.77e-09 |   402s
+step  3000 | bce 0.6932 | bit-acc  49.9% | img-mse 6.52e-09 |   476s
+
+التقييم على صورة غير مستخدمة في التدريب (rocket):
+   الضوضاء σ | DL bit-acc |  DL PSNR | LSB bit-acc | LSB PSNR
+        0/255 |      49.9% |    99.7 |      100.0% |    68.0
+        2/255 |      49.9% |    99.7 |       50.2% |    68.0
+        4/255 |      49.9% |    99.7 |       49.6% |    68.0

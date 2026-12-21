@@ -1,0 +1,66 @@
+[
+ {
+  "image": "baboon",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "peppers",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "fruits",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "tulips",
+  "pixels": 393216,
+  "k1_bytes": 147440,
+  "k2_bytes": 294896,
+  "k3_bytes": 442352,
+  "k4_bytes": 589808
+ },
+ {
+  "image": "astronaut",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "coffee",
+  "pixels": 240000,
+  "k1_bytes": 89984,
+  "k2_bytes": 179984,
+  "k3_bytes": 269984,
+  "k4_bytes": 359984
+ },
+ {
+  "image": "chelsea",
+  "pixels": 135300,
+  "k1_bytes": 49712,
+  "k2_bytes": 99440,
+  "k3_bytes": 149168,
+  "k4_bytes": 198896
+ },
+ {
+  "image": "motorcycle",
+  "pixels": 370500,
+  "k1_bytes": 136880,
+  "k2_bytes": 273776,
+  "k3_bytes": 410672,
+  "k4_bytes": 547568
+ }
+]

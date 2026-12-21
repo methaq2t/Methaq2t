@@ -1,0 +1,138 @@
+{
+ "ar": [
+  {
+   "chars": 32,
+   "bytes": 59,
+   "zlib": 59,
+   "ratio": 1.0,
+   "stored": 59,
+   "bytes_per_char": 1.84375
+  },
+  {
+   "chars": 64,
+   "bytes": 118,
+   "zlib": 90,
+   "ratio": 0.7627118644067796,
+   "stored": 90,
+   "bytes_per_char": 1.84375
+  },
+  {
+   "chars": 128,
+   "bytes": 235,
+   "zlib": 147,
+   "ratio": 0.625531914893617,
+   "stored": 147,
+   "bytes_per_char": 1.8359375
+  },
+  {
+   "chars": 256,
+   "bytes": 471,
+   "zlib": 244,
+   "ratio": 0.5180467091295117,
+   "stored": 244,
+   "bytes_per_char": 1.83984375
+  },
+  {
+   "chars": 512,
+   "bytes": 938,
+   "zlib": 431,
+   "ratio": 0.4594882729211087,
+   "stored": 431,
+   "bytes_per_char": 1.83203125
+  },
+  {
+   "chars": 1024,
+   "bytes": 1874,
+   "zlib": 812,
+   "ratio": 0.43329775880469584,
+   "stored": 812,
+   "bytes_per_char": 1.830078125
+  },
+  {
+   "chars": 2048,
+   "bytes": 3734,
+   "zlib": 1512,
+   "ratio": 0.40492769148366364,
+   "stored": 1512,
+   "bytes_per_char": 1.8232421875
+  },
+  {
+   "chars": 2629,
+   "bytes": 4793,
+   "zlib": 1908,
+   "ratio": 0.39808053411224703,
+   "stored": 1908,
+   "bytes_per_char": 1.8231266641308483
+  }
+ ],
+ "en": [
+  {
+   "chars": 32,
+   "bytes": 32,
+   "zlib": 40,
+   "ratio": 1.25,
+   "stored": 32,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 64,
+   "bytes": 64,
+   "zlib": 62,
+   "ratio": 0.96875,
+   "stored": 62,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 128,
+   "bytes": 128,
+   "zlib": 101,
+   "ratio": 0.7890625,
+   "stored": 101,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 256,
+   "bytes": 256,
+   "zlib": 169,
+   "ratio": 0.66015625,
+   "stored": 169,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 512,
+   "bytes": 512,
+   "zlib": 306,
+   "ratio": 0.59765625,
+   "stored": 306,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 1024,
+   "bytes": 1024,
+   "zlib": 563,
+   "ratio": 0.5498046875,
+   "stored": 563,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 2048,
+   "bytes": 2048,
+   "zlib": 1064,
+   "ratio": 0.51953125,
+   "stored": 1064,
+   "bytes_per_char": 1.0
+  },
+  {
+   "chars": 3341,
+   "bytes": 3341,
+   "zlib": 1701,
+   "ratio": 0.5091290032924274,
+   "stored": 1701,
+   "bytes_per_char": 1.0
+  }
+ ],
+ "random_4096": {
+  "zlib": 4107,
+  "ratio": 1.002685546875
+ }
+}

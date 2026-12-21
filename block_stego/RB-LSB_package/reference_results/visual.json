@@ -1,0 +1,50 @@
+[
+ {
+  "image": "baboon",
+  "case": "8 KB message",
+  "bytes": 8192,
+  "k": 1,
+  "psnr": 61.93556755821713,
+  "ssim": 0.9999848336671698
+ },
+ {
+  "image": "baboon",
+  "case": "1.5 bits/sample",
+  "bytes": 147432,
+  "k": 2,
+  "psnr": 45.37417394690042,
+  "ssim": 0.9979474588921319
+ },
+ {
+  "image": "baboon",
+  "case": "3.9 bits/sample",
+  "bytes": 383323,
+  "k": 4,
+  "psnr": 31.92813423648991,
+  "ssim": 0.9313648962032217
+ },
+ {
+  "image": "peppers",
+  "case": "8 KB message",
+  "bytes": 8192,
+  "k": 1,
+  "psnr": 61.93782263430511,
+  "ssim": 0.9999131675725472
+ },
+ {
+  "image": "peppers",
+  "case": "1.5 bits/sample",
+  "bytes": 147432,
+  "k": 2,
+  "psnr": 45.3205252177783,
+  "ssim": 0.989510010412327
+ },
+ {
+  "image": "peppers",
+  "case": "3.9 bits/sample",
+  "bytes": 383323,
+  "k": 4,
+  "psnr": 31.827705583967184,
+  "ssim": 0.7967781059014442
+ }
+]

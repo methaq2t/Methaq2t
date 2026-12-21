@@ -1,0 +1,58 @@
+[
+ {
+  "image": "baboon",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "peppers",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "splash",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "sailboat",
+  "pixels": 262144,
+  "k1_bytes": 98288,
+  "k2_bytes": 196592,
+  "k3_bytes": 294896,
+  "k4_bytes": 393200
+ },
+ {
+  "image": "house",
+  "pixels": 65536,
+  "k1_bytes": 24560,
+  "k2_bytes": 49136,
+  "k3_bytes": 73712,
+  "k4_bytes": 98288
+ },
+ {
+  "image": "tree",
+  "pixels": 65536,
+  "k1_bytes": 24560,
+  "k2_bytes": 49136,
+  "k3_bytes": 73712,
+  "k4_bytes": 98288
+ },
+ {
+  "image": "jellybeans",
+  "pixels": 65536,
+  "k1_bytes": 24560,
+  "k2_bytes": 49136,
+  "k3_bytes": 73712,
+  "k4_bytes": 98288
+ }
+]

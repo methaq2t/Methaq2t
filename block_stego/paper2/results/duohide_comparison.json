@@ -1,0 +1,106 @@
+[
+ {
+  "image": "baboon",
+  "kb": 4.8,
+  "ratio": 0.006249745686848958,
+  "k": 1,
+  "psnr": 64.16108945456807,
+  "fits": true
+ },
+ {
+  "image": "baboon",
+  "kb": 12.5,
+  "ratio": 0.016276041666666668,
+  "k": 1,
+  "psnr": 59.979389850932264,
+  "fits": true
+ },
+ {
+  "image": "baboon",
+  "kb": 32.9,
+  "ratio": 0.04283777872721354,
+  "k": 1,
+  "psnr": 55.795964659215834,
+  "fits": true
+ },
+ {
+  "image": "baboon",
+  "kb": 107,
+  "ratio": 0.13932291666666666,
+  "k": 2,
+  "psnr": 46.66839841804677,
+  "fits": true
+ },
+ {
+  "image": "baboon",
+  "kb": 349,
+  "ratio": 0.4544270833333333,
+  "k": 4,
+  "psnr": 32.23416805878209,
+  "fits": true
+ },
+ {
+  "image": "baboon",
+  "kb": 490,
+  "ratio": 0.6380208333333334,
+  "fits": false
+ },
+ {
+  "image": "baboon",
+  "kb": 689,
+  "ratio": 0.8971354166666666,
+  "fits": false
+ },
+ {
+  "image": "peppers",
+  "kb": 4.8,
+  "ratio": 0.006249745686848958,
+  "k": 1,
+  "psnr": 64.15423188078161,
+  "fits": true
+ },
+ {
+  "image": "peppers",
+  "kb": 12.5,
+  "ratio": 0.016276041666666668,
+  "k": 1,
+  "psnr": 59.99217181662893,
+  "fits": true
+ },
+ {
+  "image": "peppers",
+  "kb": 32.9,
+  "ratio": 0.04283777872721354,
+  "k": 1,
+  "psnr": 55.78919572888821,
+  "fits": true
+ },
+ {
+  "image": "peppers",
+  "kb": 107,
+  "ratio": 0.13932291666666666,
+  "k": 2,
+  "psnr": 46.60270212290428,
+  "fits": true
+ },
+ {
+  "image": "peppers",
+  "kb": 349,
+  "ratio": 0.4544270833333333,
+  "k": 4,
+  "psnr": 32.138382780932105,
+  "fits": true
+ },
+ {
+  "image": "peppers",
+  "kb": 490,
+  "ratio": 0.6380208333333334,
+  "fits": false
+ },
+ {
+  "image": "peppers",
+  "kb": 689,
+  "ratio": 0.8971354166666666,
+  "fits": false
+ }
+]

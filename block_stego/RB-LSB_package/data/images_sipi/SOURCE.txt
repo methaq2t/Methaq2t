@@ -1,0 +1,14 @@
+USC-SIPI Image Database, volume "Miscellaneous" (Signal and Image Processing Institute,
+University of Southern California). Converted from the original TIFF files to lossless PNG
+(pixel values unchanged; verified on read-back).
+
+  house.png       4.1.05  House         256 x 256  colour
+  tree.png        4.1.06  Tree          256 x 256  colour
+  jellybeans.png  4.1.08  Jelly beans   256 x 256  colour
+  splash.png      4.2.01  Splash        512 x 512  colour
+  baboon.png      4.2.03  Mandrill      512 x 512  colour
+  sailboat.png    4.2.06  Sailboat      512 x 512  colour
+  peppers.png     4.2.07  Peppers       512 x 512  colour
+
+4.2.03 and 4.2.07 are pixel-identical to baboon.png and peppers.png in data/images.
+The USC-SIPI database is intended for research use; cite it in publications.

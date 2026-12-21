@@ -1,0 +1,55 @@
+{
+ "images": [
+  {
+   "image": "baboon",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 9.386856805710565,
+   "median_complexity": 8.90029761904762
+  },
+  {
+   "image": "peppers",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 3.7778538295200894,
+   "median_complexity": 3.3333333333333335
+  },
+  {
+   "image": "splash",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 1.8902355375744047,
+   "median_complexity": 1.4910714285714286
+  },
+  {
+   "image": "sailboat",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 5.307250249953497,
+   "median_complexity": 4.684523809523809
+  },
+  {
+   "image": "house",
+   "H": 256,
+   "W": 256,
+   "mean_complexity": 3.1215442475818453,
+   "median_complexity": 2.818452380952381
+  },
+  {
+   "image": "tree",
+   "H": 256,
+   "W": 256,
+   "mean_complexity": 5.7571294875372026,
+   "median_complexity": 5.550595238095238
+  },
+  {
+   "image": "jellybeans",
+   "H": 256,
+   "W": 256,
+   "mean_complexity": 1.9429466610863095,
+   "median_complexity": 0.4375
+  }
+ ],
+ "n_crops": 76,
+ "crop": 128
+}

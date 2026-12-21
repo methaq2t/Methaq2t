@@ -1,0 +1,62 @@
+{
+ "images": [
+  {
+   "image": "baboon",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 9.386856805710565,
+   "median_complexity": 8.90029761904762
+  },
+  {
+   "image": "peppers",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 3.7778538295200894,
+   "median_complexity": 3.3333333333333335
+  },
+  {
+   "image": "fruits",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 2.765105474562872,
+   "median_complexity": 1.9494047619047619
+  },
+  {
+   "image": "tulips",
+   "H": 512,
+   "W": 768,
+   "mean_complexity": 3.3032899886842757,
+   "median_complexity": 2.739583333333333
+  },
+  {
+   "image": "astronaut",
+   "H": 512,
+   "W": 512,
+   "mean_complexity": 3.3413318452380953,
+   "median_complexity": 1.9910714285714286
+  },
+  {
+   "image": "coffee",
+   "H": 400,
+   "W": 600,
+   "mean_complexity": 3.8741611111111114,
+   "median_complexity": 2.1845238095238093
+  },
+  {
+   "image": "chelsea",
+   "H": 300,
+   "W": 451,
+   "mean_complexity": 2.8085212125390697,
+   "median_complexity": 2.3273809523809526
+  },
+  {
+   "image": "motorcycle",
+   "H": 500,
+   "W": 741,
+   "mean_complexity": 4.126614364188873,
+   "median_complexity": 2.8601190476190474
+  }
+ ],
+ "n_crops": 137,
+ "crop": 128
+}

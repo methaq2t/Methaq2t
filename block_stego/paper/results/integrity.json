@@ -1,0 +1,58 @@
+{
+ "attacks": {
+  "none": {
+   "correct": 49,
+   "rejected": 0,
+   "wrong_output": 0
+  },
+  "png_resave": {
+   "correct": 49,
+   "rejected": 0,
+   "wrong_output": 0
+  },
+  "jpeg95": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "jpeg75": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "brightness+1": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "noise_sigma1": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "resize_0.9": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "crop_1col": {
+   "correct": 0,
+   "rejected": 49,
+   "wrong_output": 0
+  },
+  "flip_1_bit": {
+   "correct": 49,
+   "rejected": 0,
+   "wrong_output": 0
+  }
+ },
+ "wrong_password": {
+  "trials": 200,
+  "accepted": 0
+ },
+ "clean_cover": {
+  "trials": 49,
+  "accepted": 0
+ },
+ "message_chars": 600
+}
