@@ -1,0 +1,69 @@
+{
+ "images": [
+  {
+   "image": "baboon",
+   "label": "Mandrill (4.2.03)",
+   "h": 512,
+   "w": 512,
+   "samples": 786432,
+   "complexity": 9.386856805710565,
+   "capacity_bytes": 98255
+  },
+  {
+   "image": "peppers",
+   "label": "Peppers (4.2.07)",
+   "h": 512,
+   "w": 512,
+   "samples": 786432,
+   "complexity": 3.7778538295200894,
+   "capacity_bytes": 98255
+  },
+  {
+   "image": "splash",
+   "label": "Splash (4.2.01)",
+   "h": 512,
+   "w": 512,
+   "samples": 786432,
+   "complexity": 1.8902355375744047,
+   "capacity_bytes": 98255
+  },
+  {
+   "image": "sailboat",
+   "label": "Sailboat (4.2.06)",
+   "h": 512,
+   "w": 512,
+   "samples": 786432,
+   "complexity": 5.307250249953497,
+   "capacity_bytes": 98255
+  },
+  {
+   "image": "house",
+   "label": "House (4.1.05)",
+   "h": 256,
+   "w": 256,
+   "samples": 196608,
+   "complexity": 3.1215442475818453,
+   "capacity_bytes": 24527
+  },
+  {
+   "image": "tree",
+   "label": "Tree (4.1.06)",
+   "h": 256,
+   "w": 256,
+   "samples": 196608,
+   "complexity": 5.7571294875372026,
+   "capacity_bytes": 24527
+  },
+  {
+   "image": "jellybeans",
+   "label": "Jelly beans (4.1.08)",
+   "h": 256,
+   "w": 256,
+   "samples": 196608,
+   "complexity": 1.9429466610863095,
+   "capacity_bytes": 24527
+  }
+ ],
+ "n_crops": 76,
+ "crop": 128
+}

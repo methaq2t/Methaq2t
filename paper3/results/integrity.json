@@ -1,0 +1,10 @@
+{
+ "exact": 70,
+ "total": 70,
+ "wrong_keys_accepted": 0,
+ "wrong_keys": 200,
+ "clean_accepted": 0,
+ "clean": 7,
+ "tamper_detected": 50,
+ "tamper": 50
+}
