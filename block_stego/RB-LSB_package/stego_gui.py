@@ -15,7 +15,7 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("RB-LSB — إخفاء الرسائل واسترجاعها")
-        self.geometry("720x560")
+        self.geometry("720x600")
         nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True, padx=8, pady=8)
         self.hide_tab(nb)
@@ -46,6 +46,11 @@ class App(tk.Tk):
         ttk.Label(opt, text=" :القوة").pack(side="right")
         ttk.Checkbutton(opt, text="رسالة قصيرة مقاومة لتغيير الحجم والسطوع والألوان   ",
                         variable=self.robust).pack(side="right")
+        opt2 = ttk.Frame(f)
+        opt2.pack(fill="x", pady=(0, 8))
+        self.compress = tk.BooleanVar(value=True)
+        ttk.Checkbutton(opt2, text="ضغط الرسالة تلقائياً قبل الإخفاء (موصى به)   ",
+                        variable=self.compress).pack(side="right")
         ttk.Button(f, text="إخفاء وحفظ الصورة (PNG)", command=self.do_hide).pack(anchor="e")
         self.hide_info = tk.StringVar()
         ttk.Label(f, textvariable=self.hide_info, foreground="darkgreen").pack(anchor="e", pady=6)
@@ -67,16 +72,22 @@ class App(tk.Tk):
             return
         try:
             if self.robust.get():
-                out, info, p, ok, n = T.hide_robust(self.cover.get(), msg, out, key, int(self.strength.get()))
+                out, info, p, ok, n, ci = T.hide_robust(self.cover.get(), msg, out, key, int(self.strength.get()),
+                                                        self.compress.get())
                 detail = f"وضع مقاوم، القوة {self.strength.get()}"
             else:
-                out, info, p, ok, n = T.hide(self.cover.get(), msg, out, key)
+                out, info, p, ok, n, ci = T.hide(self.cover.get(), msg, out, key, compress=self.compress.get())
                 detail = f"العمق k = {info['k']}"
         except SystemExit as e:
             messagebox.showerror("RB-LSB", str(e))
             return
-        self.hide_info.set(f"تم الحفظ: {os.path.basename(out)}\n"
-                           f"{n} بايت، {detail}، PSNR = {p:.2f} dB، التحقق: {'ناجح' if ok else 'فشل'}")
+        if ci["method"] == "plain UTF-8":
+            comp = f"الرسالة {ci['original']:,} بايت، دون ضغط"
+        else:
+            comp = (f"الرسالة {ci['original']:,} ← {ci['packed']:,} بايت بعد الضغط "
+                    f"({ci['method']})، أصغر بنسبة {ci['saved_percent']:.0f}%")
+        self.hide_info.set(f"تم الحفظ: {os.path.basename(out)}\n{comp}\n"
+                           f"أُخفي {n:,} بايت، {detail}، PSNR = {p:.2f} dB، التحقق: {'ناجح' if ok else 'فشل'}")
 
     # ---------------------------------------------------------------- extract
     def extract_tab(self, nb):

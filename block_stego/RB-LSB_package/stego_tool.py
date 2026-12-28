@@ -9,6 +9,9 @@ Robust mode (short messages that survive resizing and brightness/colour changes)
     py -3.14 stego_tool.py hide  cover.png  --text "short" stego.png --key MYKEY --robust
     (--strength 1, 2 or 3; 3 = default, survives halving the size; 2 = better quality)
 
+The message is compressed automatically (msg_codec.py) whenever that makes it
+shorter; add --no-compress to hide it as plain UTF-8.
+
 Recover:
     py -3.14 stego_tool.py extract  stego.png  --key MYKEY
     -> writes the message to stego_message.txt (open it with Notepad)
@@ -27,6 +30,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import msg_codec as C  # noqa: E402
 import rb_stego as RB  # noqa: E402
 import robust_block as RBK  # noqa: E402
 
@@ -61,43 +65,67 @@ def psnr(a, b):
     return float("inf") if mse == 0 else 10 * math.log10(255 ** 2 / mse)
 
 
-def hide(cover_path, message, out_path, key, block=8):
+def min_image_side(n_bytes, block=8):
+    """Side of the smallest square image (a multiple of the block size) that holds n_bytes at k = 4."""
+    side = block
+    while RB.capacity_bytes(np.zeros((side, side, 3), np.uint8), RB.MAX_K, block) < n_bytes:
+        side += block
+    return side
+
+
+def hide(cover_path, message, out_path, key, block=8, compress=True):
+    """Hide a text message.  Returns (path, info, psnr, check, bytes hidden, compression info)."""
     cover = imread(cover_path)
-    data = message.encode("utf-8")
+    data, cinfo = C.pack(message, compress)
     try:
         stego, info = RB.embed(cover, data, key, b=block)
     except RB.MessageTooLarge:
         cap = RB.capacity_bytes(cover, RB.MAX_K, block)
-        sys.exit(f"Message too large: {len(data)} bytes, but this image holds at most {cap} bytes. "
-                 f"Use a larger image or a shorter message.")
+        side = min_image_side(len(data), block)
+        how = f" after compression ({cinfo['method']})" if data != message.encode("utf-8") else ""
+        sys.exit(f"Message too large: {len(data):,} bytes{how}, but this image holds at most {cap:,} bytes. "
+                 f"Use an image of at least {side} x {side} pixels, or a shorter message.")
     out_path = imwrite_png(out_path, stego)
     # check: read the saved file back and recover the message
-    check = RB.extract(imread(out_path), key, as_text=False) == data
-    return out_path, info, psnr(cover, stego), check, len(data)
+    back = RB.extract(imread(out_path), key, as_text=False)
+    check = back == data and C.unpack(back) == message
+    return out_path, info, psnr(cover, stego), check, len(data), cinfo
 
 
-def hide_robust(cover_path, message, out_path, key, strength=3):
+def hide_robust(cover_path, message, out_path, key, strength=3, compress=True):
     cover = imread(cover_path)
-    data = message.encode("utf-8")
+    data, cinfo = C.pack(message, compress)
     try:
         stego, info = RBK.embed_verified(cover, data, key, strength=strength)
     except RBK.MessageTooLarge as e:
         sys.exit(f"Robust mode: {e}")
     out_path = imwrite_png(out_path, stego)
     check = extract(out_path, key) == message
-    return out_path, info, psnr(cover, stego), check, len(data)
+    return out_path, info, psnr(cover, stego), check, len(data), cinfo
 
 
 def extract(stego_path, key, return_layer=False):
-    """Try the LSB layer (exact, untouched images) first, then the robust layer."""
+    """Try the LSB layer (exact, untouched images) first, then the robust layer.
+    Compressed messages are decompressed; messages of earlier versions (plain UTF-8) too."""
     stego = imread(stego_path)
     for layer, fn in (("LSB", RB.extract), ("robust", RBK.extract)):
         try:
-            msg = fn(stego, key)
-            return (msg, layer) if return_layer else msg
+            data = fn(stego, key, as_text=False)
         except ValueError:
-            pass
+            continue
+        try:
+            msg = C.unpack(data)
+        except Exception:          # not a valid (packed) message
+            continue
+        return (msg, layer) if return_layer else msg
     return (None, None) if return_layer else None
+
+
+def describe(cinfo):
+    if cinfo["packed"] == cinfo["original"] and cinfo["method"] == "plain UTF-8":
+        return f"{cinfo['original']:,} bytes (not compressed)"
+    return (f"{cinfo['original']:,} -> {cinfo['packed']:,} bytes, {cinfo['method']}, "
+            f"{cinfo['saved_percent']:.0f}% smaller")
 
 
 def main():
@@ -115,6 +143,7 @@ def main():
                    help="short message that survives resizing and brightness/colour changes")
     h.add_argument("--strength", type=int, choices=(1, 2, 3), default=3,
                    help="robust mode: 3 survives halving the size (default), 2 better quality, 1 best quality")
+    h.add_argument("--no-compress", action="store_true", help="hide the message as plain UTF-8, without compression")
 
     e = sub.add_parser("extract", help="recover a message")
     e.add_argument("stego")
@@ -135,14 +164,16 @@ def main():
         else:
             sys.exit("Give the message with --text or as a UTF-8 text file")
         if a.robust:
-            out, info, p, ok, n = hide_robust(a.cover, msg, a.output, a.key, a.strength)
+            out, info, p, ok, n, ci = hide_robust(a.cover, msg, a.output, a.key, a.strength, not a.no_compress)
             print(f"Saved: {out}")
+            print(f"Message: {describe(ci)}")
             print(f"Robust mode, strength {a.strength}: {n} bytes, grid {info['G']}x{info['G']}, "
                   f"{info['chips_per_bit']} blocks per bit, PSNR = {p:.2f} dB")
         else:
-            out, info, p, ok, n = hide(a.cover, msg, a.output, a.key, a.block)
+            out, info, p, ok, n, ci = hide(a.cover, msg, a.output, a.key, a.block, not a.no_compress)
             print(f"Saved: {out}")
-            print(f"Message: {n} bytes, depth k = {info['k']}, blocks used = {info['blocks']}, PSNR = {p:.2f} dB")
+            print(f"Message: {describe(ci)}")
+            print(f"Hidden: {n} bytes, depth k = {info['k']}, blocks used = {info['blocks']}, PSNR = {p:.2f} dB")
         print("Check (read back and extracted): " + ("OK" if ok else "FAILED"))
 
     elif a.cmd == "extract":
@@ -162,6 +193,8 @@ def main():
         for k in range(1, RB.MAX_K + 1):
             b = RB.capacity_bytes(img, k)
             print(f"  k = {k}: up to {b:,} bytes (about {b // 2:,} Arabic or {b:,} English characters)")
+        print("  With compression (default), Arabic text needs about 1 byte per character for short messages and")
+        print("  0.5 to 0.6 for long texts, instead of 2: about 2 to 3.5 times as many characters (depends on the text).")
         grids = RBK._grids_for(img.shape)
         if grids:
             hi = RBK.capacity_bytes(img.shape, max(grids)) // 3
