@@ -1,0 +1,98 @@
+[
+ {
+  "side": 256,
+  "packed": false,
+  "strength": 2,
+  "chars": 14
+ },
+ {
+  "side": 256,
+  "packed": false,
+  "strength": 3,
+  "chars": 14
+ },
+ {
+  "side": 256,
+  "packed": true,
+  "strength": 2,
+  "chars": 18
+ },
+ {
+  "side": 256,
+  "packed": true,
+  "strength": 3,
+  "chars": 18
+ },
+ {
+  "side": 384,
+  "packed": false,
+  "strength": 2,
+  "chars": 38
+ },
+ {
+  "side": 384,
+  "packed": false,
+  "strength": 3,
+  "chars": 37
+ },
+ {
+  "side": 384,
+  "packed": true,
+  "strength": 2,
+  "chars": 60
+ },
+ {
+  "side": 384,
+  "packed": true,
+  "strength": 3,
+  "chars": 56
+ },
+ {
+  "side": 512,
+  "packed": false,
+  "strength": 2,
+  "chars": 77
+ },
+ {
+  "side": 512,
+  "packed": false,
+  "strength": 3,
+  "chars": 75
+ },
+ {
+  "side": 512,
+  "packed": true,
+  "strength": 2,
+  "chars": 200
+ },
+ {
+  "side": 512,
+  "packed": true,
+  "strength": 3,
+  "chars": 150
+ },
+ {
+  "side": 768,
+  "packed": false,
+  "strength": 2,
+  "chars": 156
+ },
+ {
+  "side": 768,
+  "packed": false,
+  "strength": 3,
+  "chars": 153
+ },
+ {
+  "side": 768,
+  "packed": true,
+  "strength": 2,
+  "chars": 386
+ },
+ {
+  "side": 768,
+  "packed": true,
+  "strength": 3,
+  "chars": 386
+ }
+]

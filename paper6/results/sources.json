@@ -1,0 +1,44 @@
+[
+ {
+  "source": "Mohammed et al.",
+  "payload": 1024,
+  "plain": 70.91,
+  "packed": 73.27,
+  "bytes": 581
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 2048,
+  "plain": 67.89,
+  "packed": 70.63,
+  "bytes": 1095
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 3072,
+  "plain": 66.16,
+  "packed": 69.16,
+  "bytes": 1532
+ },
+ {
+  "source": "Yakoob",
+  "payload": 2500,
+  "plain": 67.07,
+  "packed": 69.92,
+  "bytes": 1288
+ },
+ {
+  "source": "Masud et al.",
+  "payload": 10000,
+  "plain": 61.05,
+  "packed": 65.14,
+  "bytes": 3885
+ },
+ {
+  "source": "Rahman et al.",
+  "payload": 16000,
+  "plain": 59.0,
+  "packed": 63.33,
+  "bytes": 5907
+ }
+]

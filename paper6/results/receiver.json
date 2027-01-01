@@ -1,0 +1,35 @@
+{
+ "layer_found": [
+  {
+   "mode": "LSB",
+   "image": "peppers",
+   "layer": "LSB",
+   "ok": true
+  },
+  {
+   "mode": "robust",
+   "image": "peppers",
+   "layer": "robust",
+   "ok": true
+  },
+  {
+   "mode": "LSB",
+   "image": "sailboat",
+   "layer": "LSB",
+   "ok": true
+  },
+  {
+   "mode": "robust",
+   "image": "sailboat",
+   "layer": "robust",
+   "ok": true
+  }
+ ],
+ "wrong_key_accepts": {
+  "LSB": 0,
+  "robust": 0
+ },
+ "wrong_keys": 100,
+ "clean_cover_accepts": 0,
+ "clean_covers": 7
+}

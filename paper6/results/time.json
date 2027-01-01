@@ -1,0 +1,34 @@
+[
+ {
+  "image": "peppers",
+  "side": 512,
+  "mode": "LSB",
+  "pack_ms": 32.84167099991464,
+  "embed_ms": 5.09060500007763,
+  "extract_ms": 5.363854000052015
+ },
+ {
+  "image": "peppers",
+  "side": 512,
+  "mode": "robust",
+  "pack_ms": 32.84167099991464,
+  "embed_ms": 476.8930509999336,
+  "extract_ms": 124.89455499996893
+ },
+ {
+  "image": "house",
+  "side": 256,
+  "mode": "LSB",
+  "pack_ms": 30.825326000012865,
+  "embed_ms": 1.5188959999932194,
+  "extract_ms": 1.5749469999946086
+ },
+ {
+  "image": "house",
+  "side": 256,
+  "mode": "robust",
+  "pack_ms": 30.825326000012865,
+  "embed_ms": 186.94830000004004,
+  "extract_ms": 14.435950999995839
+ }
+]
