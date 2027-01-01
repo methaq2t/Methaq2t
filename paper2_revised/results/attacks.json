@@ -22,7 +22,10 @@
     "JPEG quality 90": 0,
     "JPEG quality 75": 0,
     "Noise sigma 3": 0,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 0
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
    },
    "ber": {
     "No change": 0.0,
@@ -44,7 +47,10 @@
     "JPEG quality 90": 0.49867466517857145,
     "JPEG quality 75": 0.5023890904017857,
     "Noise sigma 3": 0.4987095424107143,
-    "Resize 0.6x + brightness +20 + saturation x1.3": null
+    "Resize 0.6x + brightness +20 + saturation x1.3": null,
+    "Crop 8 pixels right and bottom": null,
+    "Crop 10 % right and bottom": null,
+    "Crop 5 % of each side": null
    }
   },
   "RB|1 KB": {
@@ -69,7 +75,10 @@
     "JPEG quality 90": 0,
     "JPEG quality 75": 0,
     "Noise sigma 3": 0,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 0
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 1,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
    },
    "ber": {
     "No change": 0.0,
@@ -91,7 +100,10 @@
     "JPEG quality 90": 0.4988839285714287,
     "JPEG quality 75": 0.4972184065934066,
     "Noise sigma 3": 0.4992445054945055,
-    "Resize 0.6x + brightness +20 + saturation x1.3": null
+    "Resize 0.6x + brightness +20 + saturation x1.3": null,
+    "Crop 8 pixels right and bottom": null,
+    "Crop 10 % right and bottom": null,
+    "Crop 5 % of each side": null
    }
   },
   "DYN|note": {
@@ -116,7 +128,10 @@
     "JPEG quality 90": 0,
     "JPEG quality 75": 0,
     "Noise sigma 3": 0,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 0
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
    },
    "ber": {
     "No change": 0.0,
@@ -138,7 +153,10 @@
     "JPEG quality 90": 0.50625,
     "JPEG quality 75": 0.4986607142857143,
     "Noise sigma 3": 0.4419642857142857,
-    "Resize 0.6x + brightness +20 + saturation x1.3": null
+    "Resize 0.6x + brightness +20 + saturation x1.3": null,
+    "Crop 8 pixels right and bottom": null,
+    "Crop 10 % right and bottom": null,
+    "Crop 5 % of each side": null
    }
   },
   "RB|note": {
@@ -163,7 +181,10 @@
     "JPEG quality 90": 0,
     "JPEG quality 75": 0,
     "Noise sigma 3": 0,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 0
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 6,
+    "Crop 10 % right and bottom": 3,
+    "Crop 5 % of each side": 0
    },
    "ber": {
     "No change": 0.0,
@@ -185,11 +206,15 @@
     "JPEG quality 90": 0.5025510204081632,
     "JPEG quality 75": 0.4878826530612245,
     "Noise sigma 3": 0.5073341836734694,
-    "Resize 0.6x + brightness +20 + saturation x1.3": null
+    "Resize 0.6x + brightness +20 + saturation x1.3": null,
+    "Crop 8 pixels right and bottom": null,
+    "Crop 10 % right and bottom": null,
+    "Crop 5 % of each side": null
    }
   },
   "ROBUST2|note": {
    "n": 4,
+   "bytes": 40,
    "survived": {
     "No change": 4,
     "Resize 0.5x": 0,
@@ -210,7 +235,10 @@
     "JPEG quality 90": 4,
     "JPEG quality 75": 4,
     "Noise sigma 3": 4,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 0
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
    },
    "quality": [
     {
@@ -243,6 +271,7 @@
   },
   "ROBUST3|note": {
    "n": 4,
+   "bytes": 40,
    "survived": {
     "No change": 4,
     "Resize 0.5x": 4,
@@ -263,7 +292,10 @@
     "JPEG quality 90": 4,
     "JPEG quality 75": 4,
     "Noise sigma 3": 4,
-    "Resize 0.6x + brightness +20 + saturation x1.3": 3
+    "Resize 0.6x + brightness +20 + saturation x1.3": 3,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
    },
    "quality": [
     {
@@ -293,6 +325,126 @@
    ],
    "mean_psnr": 33.70865972035009,
    "mean_ssim": 0.9363203065372072
+  },
+  "ROBUST2|packed note": {
+   "n": 5,
+   "bytes": 24,
+   "survived": {
+    "No change": 5,
+    "Resize 0.5x": 4,
+    "Resize 0.75x": 5,
+    "Resize 1.5x": 4,
+    "Resize 2x": 4,
+    "Resize 0.8 x 1.2 (stretch)": 4,
+    "Brightness +30": 4,
+    "Brightness -30": 5,
+    "Contrast x1.3": 5,
+    "Contrast x0.7": 5,
+    "Gamma 0.7": 4,
+    "Gamma 1.5": 5,
+    "Saturation x0.5": 5,
+    "Saturation x1.5": 2,
+    "Hue shift +20": 5,
+    "Grayscale": 4,
+    "JPEG quality 90": 4,
+    "JPEG quality 75": 4,
+    "Noise sigma 3": 5,
+    "Resize 0.6x + brightness +20 + saturation x1.3": 0,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
+   },
+   "quality": [
+    {
+     "image": "baboon",
+     "psnr": 38.31394902230893,
+     "ssim": 0.9944529990369261,
+     "G": 96
+    },
+    {
+     "image": "peppers",
+     "psnr": 37.11530391798819,
+     "ssim": 0.9685777020745178,
+     "G": 96
+    },
+    {
+     "image": "splash",
+     "psnr": 37.93747743704333,
+     "ssim": 0.9510760355317985,
+     "G": 96
+    },
+    {
+     "image": "sailboat",
+     "psnr": 35.21463497184273,
+     "ssim": 0.9764479242702898,
+     "G": 96
+    },
+    {
+     "image": "house",
+     "psnr": 35.38148476248065,
+     "ssim": 0.9553850992260825,
+     "G": 64
+    }
+   ],
+   "mean_psnr": 36.79257002233276,
+   "mean_ssim": 0.969187952027923
+  },
+  "ROBUST3|packed note": {
+   "n": 4,
+   "bytes": 24,
+   "survived": {
+    "No change": 4,
+    "Resize 0.5x": 4,
+    "Resize 0.75x": 4,
+    "Resize 1.5x": 4,
+    "Resize 2x": 4,
+    "Resize 0.8 x 1.2 (stretch)": 4,
+    "Brightness +30": 4,
+    "Brightness -30": 4,
+    "Contrast x1.3": 4,
+    "Contrast x0.7": 4,
+    "Gamma 0.7": 4,
+    "Gamma 1.5": 4,
+    "Saturation x0.5": 4,
+    "Saturation x1.5": 2,
+    "Hue shift +20": 4,
+    "Grayscale": 4,
+    "JPEG quality 90": 4,
+    "JPEG quality 75": 4,
+    "Noise sigma 3": 4,
+    "Resize 0.6x + brightness +20 + saturation x1.3": 4,
+    "Crop 8 pixels right and bottom": 0,
+    "Crop 10 % right and bottom": 0,
+    "Crop 5 % of each side": 0
+   },
+   "quality": [
+    {
+     "image": "baboon",
+     "psnr": 34.66123741742911,
+     "ssim": 0.9866164862630971,
+     "G": 96
+    },
+    {
+     "image": "peppers",
+     "psnr": 33.60623734048951,
+     "ssim": 0.9327416761644368,
+     "G": 96
+    },
+    {
+     "image": "splash",
+     "psnr": 34.17959736477097,
+     "ssim": 0.8920977684212777,
+     "G": 96
+    },
+    {
+     "image": "sailboat",
+     "psnr": 32.21579212867095,
+     "ssim": 0.9520171699504599,
+     "G": 96
+    }
+   ],
+   "mean_psnr": 33.66571606284013,
+   "mean_ssim": 0.940868275199818
   }
  },
  "attacks": [
@@ -315,6 +467,9 @@
   "JPEG quality 90",
   "JPEG quality 75",
   "Noise sigma 3",
-  "Resize 0.6x + brightness +20 + saturation x1.3"
+  "Resize 0.6x + brightness +20 + saturation x1.3",
+  "Crop 8 pixels right and bottom",
+  "Crop 10 % right and bottom",
+  "Crop 5 % of each side"
  ]
 }

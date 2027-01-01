@@ -21,6 +21,19 @@ import robust_eval as RE                # noqa: E402  (ATTACKS: the 20 image edi
 import run_experiments as E             # noqa: E402
 
 KEY = "revised-key-2027"
+
+
+def _crop(a, top, bottom, left, right):
+    H, W = a.shape[:2]
+    return np.ascontiguousarray(a[int(round(top * H)):H - int(round(bottom * H)), int(round(left * W)):W - int(round(right * W))])
+
+
+CROPS = [
+    ("Crop 8 pixels right and bottom", lambda a: np.ascontiguousarray(a[:-8, :-8])),
+    ("Crop 10 % right and bottom", lambda a: _crop(a, 0, 0.10, 0, 0.10)),
+    ("Crop 5 % of each side", lambda a: _crop(a, 0.05, 0.05, 0.05, 0.05)),
+]
+ATTACKS = RE.ATTACKS + CROPS
 NOTE = "اجتماع الساعة الخامسة"          # the 21-character note of robust_eval.py (40 bytes)
 
 
@@ -107,12 +120,12 @@ def attacks():
     rng = np.random.default_rng(E.SEED + 12)
     note = NOTE.encode("utf-8")
     kb = E.message_bytes(1024)
-    res = {"methods": {}, "attacks": [a for a, _ in RE.ATTACKS]}
+    res = {"methods": {}, "attacks": [a for a, _ in ATTACKS]}
     # LSB methods: 1 KB message and the 21-character note
     for label, data in (("1 KB", kb), ("note", note)):
         for meth in ("DYN", "RB"):
-            per = {a: 0 for a, _ in RE.ATTACKS}
-            ber = {a: [] for a, _ in RE.ATTACKS}
+            per = {a: 0 for a, _ in ATTACKS}
+            ber = {a: [] for a, _ in ATTACKS}
             n_ok = 0
             for n, im in imgs.items():
                 if meth == "DYN":
@@ -125,7 +138,7 @@ def attacks():
                     pos = RB.sample_positions(st, 8, info["k"], KEY)[:payload_bits]
                     bits = st.reshape(-1)[pos] & 1
                 n_ok += 1
-                for a, f in RE.ATTACKS:
+                for a, f in ATTACKS:
                     att = f(st)
                     if meth == "DYN":
                         try:
@@ -144,26 +157,28 @@ def attacks():
                                                 "ber": {a: (float(np.mean(v)) if v else None) for a, v in ber.items()}}
             print(meth, label, "done", flush=True)
     # the package's robust block layer, strengths 2 and 3, the 21-character note
-    for strength in (2, 3):
-        per = {a: 0 for a, _ in RE.ATTACKS}
+    import msg_codec as C
+    packed_note = C.pack(NOTE, True)[0]
+    for strength, data_r, tag in ((2, note, "note"), (3, note, "note"), (2, packed_note, "packed note"), (3, packed_note, "packed note")):
+        per = {a: 0 for a, _ in ATTACKS}
         acc, q = 0, []
         for n, im in imgs.items():
             try:
-                st, info = R.embed_verified(im, note, KEY, strength=strength)
+                st, info = R.embed_verified(im, data_r, KEY, strength=strength)
             except R.MessageTooLarge:
                 continue
             acc += 1
             q.append({"image": n, "psnr": E.psnr(im, st), "ssim": E.ssim(im, st), "G": info["G"]})
-            for a, f in RE.ATTACKS:
+            for a, f in ATTACKS:
                 try:
-                    ok = R.extract(f(st), KEY, as_text=False) == note
+                    ok = R.extract(f(st), KEY, as_text=False) == data_r
                 except ValueError:
                     ok = False
                 per[a] += int(ok)
-        res["methods"][f"ROBUST{strength}|note"] = {"n": acc, "survived": per, "quality": q,
+        res["methods"][f"ROBUST{strength}|{tag}"] = {"n": acc, "bytes": len(data_r), "survived": per, "quality": q,
                                                     "mean_psnr": float(np.mean([x["psnr"] for x in q])),
                                                     "mean_ssim": float(np.mean([x["ssim"] for x in q]))}
-        print("robust", strength, "done", flush=True)
+        print("robust", strength, tag, "done", flush=True)
     return res
 
 
