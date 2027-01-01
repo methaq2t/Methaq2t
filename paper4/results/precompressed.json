@@ -1,0 +1,26 @@
+[
+ {
+  "data": "JPEG image (Peppers, quality 75)",
+  "bytes": 41308,
+  "DEFLATE": 41137,
+  "LZMA2": 41312,
+  "BZIP2": 41530,
+  "best_ratio": 0.9958603660307931
+ },
+ {
+  "data": "PNG image (House)",
+  "bytes": 115957,
+  "DEFLATE": 115977,
+  "LZMA2": 115964,
+  "BZIP2": 116538,
+  "best_ratio": 1.0000603672050847
+ },
+ {
+  "data": "Random bytes (as after encryption)",
+  "bytes": 50000,
+  "DEFLATE": 50010,
+  "LZMA2": 50004,
+  "BZIP2": 50568,
+  "best_ratio": 1.00008
+ }
+]

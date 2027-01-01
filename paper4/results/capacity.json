@@ -1,0 +1,90 @@
+{
+ "ar_bytes_per_char_plain": 1.7441619097042034,
+ "ar_bytes_per_char_compressed": 0.4394784639335755,
+ "en_bytes_per_char_compressed": 0.3437599948826201,
+ "capacity": [
+  {
+   "size": 512,
+   "k": 1,
+   "bytes": 98288,
+   "ar_chars_plain": 56352,
+   "ar_chars_compressed": 223646,
+   "en_chars_plain": 98288,
+   "en_chars_compressed": 285920
+  },
+  {
+   "size": 512,
+   "k": 4,
+   "bytes": 393200,
+   "ar_chars_plain": 225437,
+   "ar_chars_compressed": 894696,
+   "en_chars_plain": 393200,
+   "en_chars_compressed": 1143821
+  },
+  {
+   "size": 256,
+   "k": 1,
+   "bytes": 24560,
+   "ar_chars_plain": 14081,
+   "ar_chars_compressed": 55884,
+   "en_chars_plain": 24560,
+   "en_chars_compressed": 71445
+  },
+  {
+   "size": 256,
+   "k": 4,
+   "bytes": 98288,
+   "ar_chars_plain": 56352,
+   "ar_chars_compressed": 223646,
+   "en_chars_plain": 98288,
+   "en_chars_compressed": 285920
+  }
+ ],
+ "min_side": [
+  {
+   "chars": 64,
+   "plain_bytes": 118,
+   "packed_bytes": 67,
+   "side_plain_k4": 16,
+   "side_packed_k4": 8,
+   "side_plain_k1": 24,
+   "side_packed_k1": 16
+  },
+  {
+   "chars": 256,
+   "plain_bytes": 462,
+   "packed_bytes": 195,
+   "side_plain_k4": 24,
+   "side_packed_k4": 16,
+   "side_plain_k1": 40,
+   "side_packed_k1": 24
+  },
+  {
+   "chars": 1024,
+   "plain_bytes": 1812,
+   "packed_bytes": 633,
+   "side_plain_k4": 40,
+   "side_packed_k4": 24,
+   "side_plain_k1": 72,
+   "side_packed_k1": 48
+  },
+  {
+   "chars": 4096,
+   "plain_bytes": 7236,
+   "packed_bytes": 2051,
+   "side_plain_k4": 72,
+   "side_packed_k4": 40,
+   "side_plain_k1": 144,
+   "side_packed_k1": 80
+  },
+  {
+   "chars": 15416,
+   "plain_bytes": 26888,
+   "packed_bytes": 6775,
+   "side_plain_k4": 136,
+   "side_packed_k4": 72,
+   "side_plain_k1": 272,
+   "side_packed_k1": 136
+  }
+ ]
+}

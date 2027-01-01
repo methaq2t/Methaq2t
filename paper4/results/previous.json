@@ -1,0 +1,122 @@
+[
+ {
+  "source": "Mohammed et al. [7]",
+  "bytes": 1024,
+  "plain": {
+   "bytes": 1025,
+   "psnr": 70.90698165314066,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 578,
+   "psnr": 73.33568931299168,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ },
+ {
+  "source": "Mohammed et al. [7]",
+  "bytes": 2048,
+  "plain": {
+   "bytes": 2051,
+   "psnr": 67.90883036006167,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 1047,
+   "psnr": 70.81562219810249,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ },
+ {
+  "source": "Mohammed et al. [7]",
+  "bytes": 3072,
+  "plain": {
+   "bytes": 3080,
+   "psnr": 66.16590693720983,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 1479,
+   "psnr": 69.32178503127912,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ },
+ {
+  "source": "Yakoob [10]",
+  "bytes": 2500,
+  "plain": {
+   "bytes": 2508,
+   "psnr": 67.03005623668946,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 1244,
+   "psnr": 70.05146595666659,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ },
+ {
+  "source": "Masud et al. [2]",
+  "bytes": 10000,
+  "plain": {
+   "bytes": 10041,
+   "psnr": 61.035384879427866,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 3894,
+   "psnr": 65.15881429904456,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ },
+ {
+  "source": "Rahman et al. [4]",
+  "bytes": 16000,
+  "plain": {
+   "bytes": 16091,
+   "psnr": 58.994462895802364,
+   "k": [
+    1
+   ],
+   "exact": true
+  },
+  "compressed": {
+   "bytes": 5895,
+   "psnr": 63.350668650817255,
+   "k": [
+    1
+   ],
+   "exact": true
+  }
+ }
+]

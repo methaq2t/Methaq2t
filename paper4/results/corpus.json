@@ -1,0 +1,74 @@
+[
+ {
+  "text": "ar_abstract2",
+  "lang": "ar",
+  "chars": 1631,
+  "utf8_bytes": 2866,
+  "arabic_letters": 1164,
+  "ascii": 398
+ },
+ {
+  "text": "ar_abstract3",
+  "lang": "ar",
+  "chars": 1560,
+  "utf8_bytes": 2715,
+  "arabic_letters": 1095,
+  "ascii": 407
+ },
+ {
+  "text": "ar_corpus",
+  "lang": "ar",
+  "chars": 2628,
+  "utf8_bytes": 4792,
+  "arabic_letters": 2109,
+  "ascii": 464
+ },
+ {
+  "text": "ar_demo",
+  "lang": "ar",
+  "chars": 892,
+  "utf8_bytes": 1584,
+  "arabic_letters": 665,
+  "ascii": 200
+ },
+ {
+  "text": "ar_guides",
+  "lang": "ar",
+  "chars": 4488,
+  "utf8_bytes": 7740,
+  "arabic_letters": 3140,
+  "ascii": 1237
+ },
+ {
+  "text": "ar_readme",
+  "lang": "ar",
+  "chars": 4212,
+  "utf8_bytes": 7186,
+  "arabic_letters": 2870,
+  "ascii": 1238
+ },
+ {
+  "text": "en_paper2",
+  "lang": "en",
+  "chars": 37983,
+  "utf8_bytes": 38162,
+  "arabic_letters": 0,
+  "ascii": 37869
+ },
+ {
+  "text": "en_paper3",
+  "lang": "en",
+  "chars": 31266,
+  "utf8_bytes": 31526,
+  "arabic_letters": 0,
+  "ascii": 31113
+ },
+ {
+  "text": "en_readme",
+  "lang": "en",
+  "chars": 1822,
+  "utf8_bytes": 1824,
+  "arabic_letters": 0,
+  "ascii": 1821
+ }
+]

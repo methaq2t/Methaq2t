@@ -1,0 +1,198 @@
+Hiding Message in an Image Using Block-Based Method
+Block-based methods are a common way to organise least-significant-bit (LSB) message hiding. However, they usually embed a fixed number of bits per sample and visit the blocks in an order that ignores the image content. This paper proposes ranked-block LSB (RB-LSB), a transform-free method for hiding text, including Arabic text, in colour images.
+The cover is divided into b × b blocks. Each block is scored by the absolute differences between neighbouring pixels, computed only from the bits above the embedding depth. Embedding therefore cannot change the scores, and the receiver rebuilds the block ranking from the stego image without side information. The message fills the most complex blocks first, at the smallest depth (one to four bits) that holds it, inside a salted, encrypted payload checked by a CRC-32.
+Experiments on seven colour test images from the USC-SIPI database and 76 crops compared RB-LSB with sequential, scattered and block-ordered LSB:
+Choosing the depth from the message raised PSNR by 13.3 dB over a fixed four-bit depth, reaching 70.9 dB for a 1 KB message in a 512 × 512 image.
+Ranking left PSNR unchanged, as predicted, but kept messages of up to a tenth of the one-bit capacity entirely out of smooth regions. It reduced the structural loss (1 − SSIM) by a factor of 3.2 to 7.4.
+Ranking lowered the weighted-stego detection AUC from 0.80–0.81 to 0.65 at 0.1 bits per sample.
+On the images and message sizes of a published YUV block method, RB-LSB was 20 to 22 dB higher.
+All messages were recovered exactly, and no wrong key produced text.
+Keywords: steganography; least significant bit; block-based method; text hiding; Arabic text; adaptive embedding; steganalysis
+Steganography hides the existence of a message inside an innocent-looking carrier. Cryptography, by contrast, only hides the meaning of a message, and an encrypted file in transit can itself attract attention [1], [2]. Digital images are the most common carriers: they are exchanged everywhere, and small changes to their pixel values are invisible to the human eye.
+Least-significant-bit (LSB) substitution in the spatial domain is the simplest image method. It replaces the k lowest bits of selected pixel values with message bits. It is fast, reversible for the receiver and offers the highest raw capacity [3]. Its weakness is equally well known. Writing the bits in raster order concentrates all changes at the top of the image and in smooth regions, where they are easiest to see. Statistical attacks such as RS analysis and the chi-square test also detect plain LSB replacement reliably [4].
+Block-based methods organise the embedding by dividing the cover into blocks. Mohammed et al. [5] convert the cover to YUV, divide the chrominance bands into N × M blocks and hide each encrypted character in the four LSBs of the U and V samples, in reverse order inside each block. Kareem et al. [6] segment the image into 8 × 8 blocks, hide the text bits with an XOR at key-selected positions and protect the result with 3DES. Al-Bayati [7] splits a secret file into its high and low half-bytes and hides each half in a separate RGB cover with 4-bit LSB replacement. Zou et al. [8] use block-based secret sharing to create embedding room in encrypted images, and show that block size governs both capacity and the randomness of the encrypted result.
+These works share three limitations that this paper addresses:
+A fixed embedding depth. The number of modified bits per sample is fixed, often at four [5], [7], whatever the length of the message. A short text message therefore pays the distortion cost of a deep embedding.
+Content-blind block order. Blocks are visited in raster or key-random order, so message bits land in smooth blocks as readily as in textured ones.
+Hard-to-compare evaluation. Results are usually reported as PSNR alone, sometimes with differing MSE definitions, for unstated message lengths and without steganalysis.
+This paper proposes ranked-block LSB (RB-LSB), a transform-free block-based method for hiding text messages, including Arabic text, in colour images. Its contributions are:
+Complexity-ranked blocks. Each block is scored by the absolute differences between neighbouring pixels, computed only from the bits above the embedding depth. Embedding therefore cannot change the scores, and the receiver rebuilds the same block ranking from the stego image without side information. The message fills the most complex blocks first.
+Message-driven depth. The planner uses the smallest depth k ∈ {1, 2, 3, 4} whose capacity holds the message, instead of a fixed depth.
+An authenticated, encrypted payload. A random salt, a length field and a CRC-32 checksum let the receiver find the block size and the depth by itself, and reject a wrong key or a clean image instead of returning corrupted text.
+A reproducible evaluation. The method is tested on seven colour images from the USC-SIPI database and 76 image crops against four placement baselines, with PSNR, MSE, SSIM and three structural steganalysers, and compared with the results reported in [5]–[7].
+Section 2 reviews related work. Section 3 describes the proposed method. Section 4 gives the experimental setup, Section 5 presents and discusses the results, and Section 6 concludes.
+2.1 LSB substitution and adaptive embedding
+In k-bit LSB substitution, the k lowest bits of a sample are replaced by message bits [3]. Because replacement maps even values to odd values and back, it equalises pairs of histogram bins and leaves structural traces that steganalysis exploits [4] (Section 2.3).
+Adaptive methods place more bits where the image can hide them:
+Adaptive pixel-value differencing [9] uses both vertical and horizontal edges to decide how many bits each pixel pair carries.
+Edge-based LSB. Bai et al. [10] embed in edge pixels and determine the edges from the most significant bits of the cover, so that the receiver can locate the same pixels in the stego image. RB-LSB applies the same principle at block level: its block scores use only the bits above the embedding depth.
+Minimum-detectability embedding. MiPOD [11] minimises the statistical detectability of the embedding under a locally estimated Gaussian model of the cover.
+Deep-learning schemes based on convolutional and generative adversarial networks now form a growing family of their own [2].
+Recent surveys [12], [13] review these approaches, their performance measures and the datasets used to evaluate them. The common lesson is that changes in textured regions are both less visible and harder to detect than changes in smooth regions.
+2.2 Block-based message hiding
+Mohammed et al. [5] convert the RGB cover to YUV with integer formulas, divide the U and V bands into N × M blocks and store each encrypted character in the four LSBs of one U sample and one V sample, in reverse order inside each block. The character count goes in the first U and V samples, and the block counts in the first two Y samples. The text is encrypted with a multiplicative cipher followed by a shift cipher. On Lena, Baboon and Peppers with 1, 2 and 3 KB messages, they report an average MSE of 1.82 and an average PSNR of 45.6 dB with 6 × 4 blocks.
+Kareem et al. [6] segment a compressed image into 8 × 8 blocks and generate a random key as long as the text. The key selects bit positions, and each text bit is combined with the image bit by XOR. The stego image and the key are then encrypted with 3DES. Recovering the text requires the original image, which is sent by another channel. They report a PSNR of 52.02 dB on Lena (256 × 256) and 55.00 dB on a Tree image (360 × 250), with NC = 1.
+Al-Bayati [7] (DuoHide) splits any secret file into its high and low half-bytes and hides each half in a separate uncompressed RGB cover with 4-bit LSB replacement. The PSNR ranges from about 31 dB, at a secret-to-cover ratio near 100 %, to about 65 dB at 5 %. Each stego image of the pair scores about 3 dB more than a single cover holding the whole file.
+Zou et al. [8] study reversible data hiding over encrypted images by block-based secret sharing. All pixels of a block share the same random coefficients, which creates redundant shares that can be vacated for data. Their high-capacity scheme reaches 5.9063 bpp on BOSSBase and BOWS-2 with 8 × 8 blocks. They also observe that larger blocks reduce the number of blocks, and so the security of the encrypted image.
+Table 1 summarises these works and the proposed method.
+Table 1. Block-based and related hiding methods.
+2.3 Structural steganalysis
+Classical structural detectors target LSB replacement directly [4]:
+The chi-square attack detects the pairing of histogram bins caused by sequential embedding.
+RS analysis measures how regular and singular pixel groups respond to flipping the LSB, and estimates the fraction of changed samples.
+Sample pair analysis (SPA) obtains a similar estimate from the statistics of adjacent pixel pairs.
+Weighted-stego (WS) analysis estimates it from the difference between each pixel and a local prediction. It weights each pixel by 1/(5 + σ²), where σ² is its local variance, so it trusts smooth regions more than textured ones.
+Deep-learning steganalysers, such as SRNet [14] and those reviewed in [15], are now the strongest detectors, particularly against content-adaptive schemes. This paper uses the three structural estimators, which are fast and interpretable, to compare where different methods place their changes.
+RB-LSB hides a text message in the spatial domain without any transform. The sender builds an encrypted, self-checking payload, chooses the smallest embedding depth that holds it, ranks the blocks of the cover by complexity and writes the payload into the most complex blocks first. The receiver holds only the key. It recomputes the same ranking from the stego image and verifies the result with a checksum (Figure 1).
+Figure 1. Embedding (left) and extraction (right) in RB-LSB. The receiver needs only the key: the block size and depth are found by trying each candidate and checking the CRC-32.
+Let the cover I have H × W pixels and C channels (C = 3 for colour, C = 1 for grayscale), with 8-bit samples p. For a block size b, the image holds N_B non-overlapping blocks:
+Rows and columns beyond the last full block are never modified. The default is b = 8.
+3.3 Block complexity from the bits above the depth
+Embedding with depth k changes only the k lowest bits of a sample. The complexity of a block is therefore computed from u = ⌊p / 2^k⌋, which embedding cannot change. For block B, the score is the sum of absolute differences between horizontally and vertically adjacent samples inside the block, over all channels:
+Only pairs whose two samples lie inside B are counted. Flat regions such as sky or skin give small scores, and edges and fine texture give large ones. The score is an exact integer, so the sender and the receiver compute it identically.
+Property (ranking invariance). If embedding modifies only the k lowest bits of each sample, then u, and hence c_k(B), is the same in the cover and the stego image for every block. The receiver rebuilds the exact ranking from the stego image, with no side information.
+3.4 Key-dependent embedding order
+The key K seeds a pseudo-random generator through SHA-256 [16]. It produces a permutation π of the block indices and a permutation σ of the b²C sample positions inside a block. Blocks are sorted by decreasing c_k, and ties are broken by π. Inside each block, samples are visited in the order σ. The resulting sequence of sample positions is the embedding order. A short message therefore modifies only the most complex blocks, and an observer without the key cannot tell in which order equally complex blocks were used.
+The message m is encoded as UTF-8, so Arabic and English text are handled alike. The payload is
+where s is an 8-byte random salt stored in clear, |m| and the CRC-32 take 4 bytes each, and E is an XOR with a SHA-256 keystream in counter mode. The keystream block i is SHA-256(h ‖ i), with h = SHA-256("rb-lsb|ks|" ‖ K ‖ "|" ‖ s). The overhead is 16 bytes. A fresh salt makes two embeddings of the same message with the same key look unrelated. In line with Kerckhoffs' principle, the security of the message rests on the key, not on secrecy of the method.
+3.6 Depth selection, capacity and distortion
+At depth k the capacity, in message bytes, is
+The planner chooses k = min{k ∈ {1, 2, 3, 4} : |m| ≤ C_k}. If the message exceeds C_4, the planner reports how many bytes must be removed. The bits of P are grouped into k-bit symbols, most significant bit first, and each symbol replaces the k LSBs of the next sample in the embedding order. The number of blocks touched is ⌈8|P| / (k b² C)⌉.
+Replacing k bits by uniformly distributed message bits gives an expected squared error of (4^k − 1)/6 per modified sample: 0.5, 2.5, 10.5 and 42.5 for k = 1 to 4. If n samples of the N = HWC carry message bits, the expected MSE and PSNR are
+This has two consequences. First, a message-driven depth matters far more than a fixed depth: moving from k = 4 to k = 1 divides the error per modified sample by 85, although four times as many samples are used. Second, at a given depth the MSE depends on how many samples are modified, not on where they are. Block ranking therefore cannot raise PSNR. Its purpose is to move the changes into textured blocks, where they affect structural similarity and structural steganalysis less (Section 5).
+3.7 Embedding and extraction algorithms
+Algorithm 1: Embedding. Input: cover I, message m, key K, block size b. Output: stego image I′.
+Encode m as UTF-8 and build P (Section 3.5).
+Find k (Section 3.6). Stop with a shortfall report if none exists.
+Compute c_k(B) for every block and sort the blocks by decreasing score, with ties broken by π.
+Build the position sequence: blocks in rank order, positions σ inside each block.
+Write the k-bit symbols of P into the k LSBs of the first ⌈8|P|/k⌉ positions.
+Algorithm 2: Extraction. Input: stego image I′, key K. Output: m, or a rejection.
+For each candidate block size b ∈ {8, 4, 16} and each depth k = 1 to 4:
+Rank the blocks of I′ by c_k, exactly as in Algorithm 1, and build the position sequence.
+Read 128 bits, take the salt s and decrypt the length and the CRC-32.
+If the length exceeds C_k, continue with the next candidate.
+Read and decrypt |m| bytes. If their CRC-32 matches, return m.
+If no candidate matches, report that the image holds no message for this key.
+An incorrect depth or block size produces a random header, which fails the length test or the 32-bit checksum. The receiver therefore needs no parameter other than the key.
+Seven lossless colour images from the USC-SIPI image database [17] were used (Table 2 and Figure 2):
+Splash (4.2.01), Mandrill (4.2.03, widely known as Baboon), Sailboat (4.2.06) and Peppers (4.2.07), each 512 × 512.
+House (4.1.05), Tree (4.1.06) and Jelly beans (4.1.08), each 256 × 256.
+Baboon and Peppers are two of the three images used in [5]. Lena was not used, because several journals now discourage it. Mean block complexity, the average absolute difference between neighbouring samples at b = 8, ranges from 3.8 grey levels (Splash) to 18.8 (Baboon).
+For steganalysis, which needs many samples, the seven images were cut into 76 non-overlapping 128 × 128 crops.
+Table 2. Test images and RB-LSB capacity at b = 8 (message bytes after the 16-byte overhead; 1 KB = 1024 bytes). Capacity equals 3k bits per pixel over the full blocks.
+Figure 2 shows the seven images. They range from strongly textured (Baboon, Tree) to largely smooth (Splash, Jelly beans) and come in two sizes, which lets the experiments separate the effect of image content and size from that of the method.
+Figure 2. The seven USC-SIPI test images: (a) Mandrill (Baboon), (b) Peppers, (c) Splash, (d) Sailboat, (e) House, (f) Tree and (g) Jelly beans. All are lossless and are used at their full size.
+Messages were Arabic text in UTF-8 (1.82 bytes per character), repeated to the required length. Two families of payload were used:
+Absolute sizes of 1, 2, 3 and 8 KB. The first three match the message sizes of [5].
+Relative sizes of 5, 10, 25, 50, 100, 150, 200, 300 and 390 % of the k = 1 capacity of each image. This corresponds to 0.05 to 3.9 message bits per colour sample, and so exercises every depth from k = 1 to k = 4.
+A new random salt was drawn for every embedding, from a fixed seed. Since the payload is encrypted, its bits are effectively random whatever the language of the text.
+All methods share the payload format and the depth rule of Section 3. They differ only in where the bits go:
+SEQ: sequential LSB over the whole image, in raster order.
+SCATTER: key-random sample positions over the whole image, as with the key-selected positions of [6].
+BLOCK-RASTER: b × b blocks in raster order, as with the blocking of [5].
+BLOCK-RANDOM: blocks in key-random order, as with key-driven block selection.
+RB-LSB: the proposed complexity-ranked blocks.
+RB-LSB-4: the proposed ranking with the depth fixed at k = 4, standing for the four-bit embedding of [5] and [7].
+For a cover I and a stego image I′ with N = HWC samples, MSE and PSNR are computed over all samples, with the standard definitions (no square root in the MSE):
+SSIM, computed on the colour image. It reflects the imperceptibility of spatial-domain steganography better than PSNR [18].
+Smooth-region MSE: the MSE over the pixels of the least complex half of the blocks. Their complexity is computed from the bits above bit 4, so the same mask is used for every depth.
+Structural steganalysis: RS analysis, SPA and WS analysis with the variance-based weights of Section 2.3 [4]. Each estimate is averaged over the three channels. Detection performance is the area under the ROC curve (AUC) between the 76 cover crops and the 76 stego crops, computed with the Mann–Whitney statistic. An AUC of 0.5 means the detector cannot tell the two groups apart.
+Integrity: exact recovery of the text, rejection of wrong keys and rejection of clean images.
+The method and all experiments were implemented in Python 3.13 with NumPy 2.5, OpenCV 5.1 and scikit-image 0.26. A fixed random seed makes every number in Section 5 reproducible. The full set of experiments runs in about one minute on four cores of a 2.3 GHz Intel Xeon processor.
+All 609 embeddings of Sections 5.2 to 5.4 (546 for quality and 63 for block size) were extracted exactly with the key alone.
+At b = 8, RB-LSB offers 3k bits per pixel over the full blocks (Table 2). A 512 × 512 colour image holds 96 KB at k = 1 and 384 KB at k = 4, and a 256 × 256 image a quarter of that. The 1 to 3 KB messages of [5] therefore occupy only 1 to 3 % of the k = 1 capacity of a 512 × 512 image (4 to 12 % of a 256 × 256 image), and an 8 KB message 8.3 % (33 %). Practical text messages thus need k = 1 and a small fraction of the blocks, which is exactly where the choice of blocks matters.
+5.2 Effect of the message-driven depth
+At every payload, the five placements with the depth rule gave the same PSNR within 0.06 dB (Table 3), as the model of Section 3.6 predicts. Figure 3 compares RB-LSB with RB-LSB-4, which uses the same ranked blocks but always writes four bits.
+Figure 3. PSNR against payload for RB-LSB, which chooses the smallest depth that fits, and RB-LSB-4, which always writes four bits. The labels above the RB-LSB points give the depth that was chosen.
+Choosing the depth from the message gains 13.3 dB whenever k = 1 suffices, that is, up to one message bit per sample. The gain is 9.3 dB at k = 2 and 4.8 dB at k = 3, and it vanishes when four bits are needed. These gains equal the model's prediction for the same payload: the error per modified sample falls from 42.5 to (4^k − 1)/6, while 4/k times as many samples are modified. This gives 10 log₁₀ 21.25 = 13.3 dB, 10 log₁₀ 8.5 = 9.3 dB and 10 log₁₀ 3.04 = 4.8 dB.
+For a 1 KB message in a 512 × 512 image, RB-LSB reaches 70.9 dB, against 57.7 dB with four bits. At full capacity the measured PSNR was 51.14, 44.12 and 37.86 dB for k = 1, 2 and 3, within 0.06 dB of the model. A fixed four-bit depth, as in [5] and [7], is therefore justified only when the message needs almost the whole four-bit capacity.
+Figure 4 shows what these numbers mean visually for Baboon and Peppers:
+k = 1 and k = 2. With an 8 KB message (k = 1) and at 1.5 bits per sample (k = 2), the stego images show no visible difference from the covers, and the histogram of the k = 2 stego image follows that of the cover closely.
+k = 4. At 3.9 bits per sample the images still look natural at normal viewing size, but SSIM falls to 0.93 for Baboon and 0.80 for Peppers. The histogram peaks are flattened, around 240 in Baboon's red channel and 200 in Peppers', because four-bit replacement spreads each value over a range of 16 levels.
+This is the distortion that the depth rule avoids whenever the message allows it.
+Figure 4. Cover and RB-LSB stego images of (a) Baboon and (b) Peppers for an 8 KB message (k = 1), 1.5 bits per sample (k = 2) and 3.9 bits per sample (k = 4), with the red-channel histograms of the cover and of the two larger payloads. PSNR and SSIM are given above each stego image. Every message was extracted exactly.
+Because PSNR cannot separate the placements, Table 3 compares them by structural loss (1 − SSIM) and by the MSE in the smooth half of the image.
+Table 3. Mean over the seven USC-SIPI images. The columns SEQ to RB-LSB give the structural loss 1 − SSIM in units of 10⁻⁴ (lower is better). PSNR was the same for all placements within 0.06 dB. bps = message bits per colour sample. Bold marks the best value where the placements differ.
+Small messages avoid smooth regions entirely. For all four absolute sizes, and up to a tenth of the k = 1 capacity, RB-LSB did not modify a single sample in the smooth half of any image. Its structural loss was 3.2 to 7.4 times lower than that of the best baseline: 0.27 against 1.76 × 10⁻⁴ at 2 KB, and 0.89 against 3.44 × 10⁻⁴ at 0.1 bps.
+The advantage narrows as blocks run out. At 0.25 bps the ratio was 2.8 (3.04 against 8.61), and at 0.5 bps 1.8 (9.72 against 17.4). At 1.5 bps, where k = 2 is three-quarters full, it was 1.3 (98.7 against 128.6), with a smooth-region MSE of 1.32 against at least 1.82.
+The advantage is consistent. At 0.5 and 1.5 bps, RB-LSB had the higher SSIM and the lower smooth-region MSE on every one of the seven images, against every baseline. At 2 KB this held on six images. The exception was Baboon: its first rows are fur, so sequential and raster-block embedding also stayed out of the smooth half, and matched RB-LSB within 3 × 10⁻⁷ in SSIM.
+A full depth leaves no choice. When the payload fills the capacity of its depth (1, 2 and 3 bps), every block is used and all placements give the same result.
+The four baselines performed alike, far from RB-LSB. Raster-ordered blocks, as in [5], were no better than sequential LSB, and key-ordered blocks no better than scattered LSB: dividing the image into blocks did not by itself improve imperceptibility. What helps is choosing which blocks to use. Figure 5 shows this for a 3 KB message in Peppers.
+Figure 5. Where a 3 KB message lands in Peppers (512 × 512, k = 1): (a) the cover; (b) block complexity at b = 8; (c) sequential LSB fills the first 16 rows; (d) blocks in key order scatter the changes over smooth and textured areas alike; (e) RB-LSB places them on the edges and stems of the peppers. Changed pixels are shown in red. The counts are almost equal (7,169 to 7,219), so the PSNR is the same.
+Table 4 repeats the experiment with b = 4, 8 and 16.
+Table 4. Effect of block size on RB-LSB (mean over the seven images; 1 − SSIM in units of 10⁻⁴). PSNR differed by at most 0.03 dB between block sizes.
+Large blocks (b = 16) were worst on both measures. A 16 × 16 block that contains a single edge is ranked high, and its flat part is then modified with it. Small blocks (b = 4) follow edges more closely and gave the lowest structural loss at small payloads. However, a complexity score over 4 × 4 pixels is noisy, so some flat blocks are ranked high by chance. The smooth-region measure is defined on an 8 × 8 grid, which favours b = 8 on that column. On SSIM, which has no block grid, b = 4 and b = 8 were within 0.15 × 10⁻⁴ of each other. We keep b = 8 as the default, because it is never far from the best and it matches the common 8 × 8 segmentation of [6] and [8]. Zou et al. [8] likewise found block size to be a trade-off in the encrypted domain.
+5.5 Structural steganalysis
+RS, SPA and WS analysis each estimate the fraction of samples that carry message bits. On the 76 clean crops their mean estimates were −0.005, −0.025 and 0.002, close to zero as expected.
+Baselines. For the three baselines the WS and RS estimates tracked the true payload. At 0.1 bps, WS gave 0.094 to 0.098 and RS 0.077 to 0.096, while SPA underestimated it on this image set (0.037 to 0.043). Detection was correspondingly easy: the WS AUC was 0.80 to 0.81 at 0.1 bps and 0.88 to 0.91 at 0.2 bps.
+RB-LSB. For the proposed method, the same number of changes moved all three estimators less. At 0.1 bps WS estimated 0.047, half the true payload, while RS (0.062) and SPA (0.025) gave 20 to 40 % less than for the baselines. At 0.3 bps WS estimated 0.143, against 0.30 to 0.31 for the baselines. Detection AUC fell accordingly (Figure 6): for WS from 0.80–0.81 to 0.65 at 0.1 bps, from 0.88–0.91 to 0.76 at 0.2 bps, and from 0.56–0.60 to 0.54, close to chance, at 0.02 bps. RS and SPA gained less: at 0.1 bps their AUC was 0.67 and 0.64, against 0.73 to 0.75 and 0.66 to 0.68 for the baselines.
+Figure 6. Detection AUC of weighted-stego analysis for four placements with the same payload and depth.
+The reason lies in how these estimators work. WS weights each pixel by 1/(5 + σ²), so changes in high-variance neighbourhoods count little [4]. RS and SPA rely on the correlation between neighbouring samples, which is weak inside textured blocks. Placing the same changes in textured blocks therefore hides part of them from all three.
+This is a reduction, not immunity. The AUC still reached 0.83 at 0.3 bps and 0.94 at 0.5 bps, because LSB replacement keeps its structural asymmetry wherever it is applied. A steganalyst who knows the method can also compute the block ranking, which does not depend on the key except for ties, and analyse only the highest-ranked blocks. RB-LSB is therefore best suited to short messages, which is where its advantage is largest.
+5.6 Comparison with published block-based methods
+Direct comparison with published numbers needs care. Test images, image sizes, message lengths and even metric definitions differ between papers. We therefore compare on the same images and message sizes where the source states them, and explain the gaps where it does not. The PSNR of LSB replacement depends almost only on the payload and the depth (Section 3.6), so comparisons across different covers of the same size are meaningful.
+YUV block method [5]. Table 5 uses the same images and message sizes as [5].
+Table 5. PSNR (dB) for the images and message sizes of [5]. The last column converts the cover to YUV and back with the integer formulas of [5], without hiding anything.
+RB-LSB is 20 to 22 dB higher at every size. Two causes can be separated:
+The depth. Four bits per sample cost about 13 dB (RB-LSB-4 against RB-LSB).
+The colour conversion. The integer RGB–YUV–RGB round trip used in [5] is lossy. On its own, without any message, it costs 51.8 dB on Baboon and 51.5 dB on Peppers (MSE 0.43 and 0.46). That is more distortion than RB-LSB adds with a 3 KB message (MSE 0.016).
+The image sizes used in [5] are not stated, and its printed MSE formula (Eq. 26) contains a square root. We therefore compare PSNR only.
+Two-cover DuoHide [7]. Table 6 uses the secret sizes of [7] on 512 × 512 covers. DuoHide's figures are for Lena and give the PSNR of each of its two stego images. RB-LSB uses one cover.
+Table 6. PSNR (dB) against the secret sizes of [7]. RB-LSB values are measured; values for [7] are as reported.
+The comparison shows where each design wins:
+Small and medium secrets. Up to 14 % of the cover size, RB-LSB in a single cover beats each DuoHide image by 6.7 to 11 dB, because DuoHide always writes four bits.
+Large secrets. At 45 %, RB-LSB needs four bits and equals single-cover 4-bit LSB (32.2 against 32.16 dB). DuoHide's second cover gains 3 dB.
+Very large secrets. Above 50 % of the cover size, RB-LSB cannot hold the secret in one image, while DuoHide doubles the capacity with its second cover. Splitting the message across covers is therefore a natural extension of RB-LSB (Section 6).
+Random-key XOR method [6]. [6] reports 52.02 dB on Lena (256 × 256) and 55.00 dB on a Tree image, without the message length. Its printed formulas omit the square in the MSE and the logarithm in the PSNR. The reported pair (MSE 0.100, PSNR 52.0 dB) also does not follow the standard relation, which gives 58.1 dB. The values therefore cannot be placed on our curves. The method also needs the original image to extract the text, whereas RB-LSB is blind.
+Block-based secret sharing [8] addresses a different problem: reversible hiding inside encrypted images, at up to 5.9 bpp. Its stego images are encrypted, so PSNR against the cover does not apply.
+All 70 round trips were exact: seven images, Arabic and English text, and five placements.
+None of 200 wrong keys produced a message, and none of the seven clean covers was mistaken for a stego image.
+The default extractor found messages embedded with b = 4 and b = 16 without being told the block size.
+Run time. On Peppers (512 × 512, median of seven runs), embedding and extraction took:
+6.1 and 5.2 ms for 48 KB (half the k = 1 capacity);
+36.6 and 36.6 ms for 384 KB (the full k = 4 capacity).
+Extraction tries up to twelve (b, k) candidates, but reads only 128 bits for each wrong one.
+The results separate the two design decisions of RB-LSB:
+The depth decides the PSNR. A message-driven depth gave 13 dB over a fixed four-bit depth, which is most of the gap to the block methods of [5] and [7].
+The block choice decides structure and detectability. It cannot change PSNR, but it kept short messages out of smooth regions entirely, cut the structural loss by a factor of 3.2 to 7.4, and lowered the payload estimates of three structural steganalysers, halving that of WS.
+Blocks alone do nothing. Blocks in raster or key order performed like plain sequential or scattered LSB. In block-based hiding, the benefit comes from choosing the blocks, not from dividing the image.
+Why the ranking is blind. The ranking works without side information only because it is computed from the bits above the embedding depth. Had the complexity used the full pixel values, embedding would change some scores. The receiver would then rank the blocks differently and read the bits in the wrong order.
+Where it is most useful. Typical text messages of 1 to 8 KB need k = 1 and only 1 to 8 % of the blocks of a 512 × 512 image. This is exactly the regime where RB-LSB helps most.
+LSB replacement remains detectable at high payload: the WS AUC was 0.94 at 0.5 bps.
+Apart from ties, the ranking can be computed by anyone, so a steganalyst could focus on the highest-ranked blocks.
+Like every spatial LSB method, the message does not survive lossy compression, resizing or filtering. The CRC-32 detects such damage instead of returning corrupted text.
+One cover holds at most half its size in message bytes.
+The evaluation used seven images, 76 crops and classical steganalysers. Large databases such as ALASKA2 [19] and deep-learning steganalysers such as SRNet [14] would strengthen it.
+Conclusion and future work
+This paper presented RB-LSB, a block-based method for hiding text messages, including Arabic text, in colour images. The cover is divided into blocks, and each block is scored by a complexity measure computed only from the bits above the embedding depth. The message fills the most complex blocks first, at the smallest depth that holds it, inside an encrypted payload protected by a CRC-32. The receiver needs only the key: it rebuilds the same ranking from the stego image and finds the block size and depth by itself.
+Experiments on seven USC-SIPI colour images and 76 crops showed:
+Depth. A message-driven depth raised PSNR by 13.3 dB over a fixed four-bit depth whenever one bit per sample suffices. A 1 KB message reached 70.9 dB in a 512 × 512 image.
+Placement. Ranking cannot change PSNR, but it kept messages of up to a tenth of the one-bit capacity entirely out of smooth regions. It reduced the structural loss (1 − SSIM) by a factor of 3.2 to 7.4 against sequential, scattered and block-ordered LSB.
+Detectability. Ranking halved the payload estimate of WS analysis, lowered those of RS and SPA by 20 to 40 %, and lowered the WS detection AUC from 0.80–0.81 to 0.65 at 0.1 bits per sample.
+Comparison. On the images and message sizes of the YUV block method [5], RB-LSB was 20 to 22 dB higher. It also beat the two-cover DuoHide [7] by 6.7 to 11 dB per stego image for secrets up to 14 % of the cover size.
+Reliability. Every message was recovered exactly, and no wrong key or clean image produced text.
+Dividing an image into blocks does not, by itself, make hiding better. What matters is which blocks are used, and how deeply.
+Future work will address the limitations identified in Section 5.8:
+Replacing LSB replacement with LSB matching, or with syndrome-trellis coding, inside the ranked blocks to resist structural steganalysis at higher payloads.
+Splitting secrets larger than half the cover across several images, as DuoHide [7] does, with a part number added to the payload header.
+Evaluating on large databases such as ALASKA2 [19] and against deep-learning steganalysers [14].
+I. J. Kadhim, P. Premaratne, P. J. Vial, and B. Halloran, "Comprehensive survey of image steganography: Techniques, evaluations, and trends in future research," Neurocomputing, vol. 335, pp. 299–326, 2019, doi: 10.1016/j.neucom.2018.06.075.
+N. Subramanian, O. Elharrouss, S. Al-Maadeed, and A. Bouridane, "Image steganography: A review of the recent advances," IEEE Access, vol. 9, pp. 23409–23423, 2021, doi: 10.1109/ACCESS.2021.3053998.
+M. Hussain, A. W. A. Wahab, M. Y. I. Idris, A. T. S. Ho, and K.-H. Jung, "Image steganography in spatial domain: A survey," Signal Processing: Image Communication, vol. 65, pp. 46–66, 2018, doi: 10.1016/j.image.2018.03.012.
+R. Apau, M. Asante, F. Twum, J. B. Hayfron-Acquah, and K. O. Peasah, "Image steganography techniques for resisting statistical steganalysis attacks: A systematic literature review," PLOS ONE, vol. 19, no. 9, art. e0308807, 2024, doi: 10.1371/journal.pone.0308807.
+S. N. Mohammed, S. D. Ahmed, G. G. Mohammed, and D. A. Abduljabbar, "Block-based image steganography for text hiding using YUV color model and secret key cryptography methods," Australian Journal of Basic and Applied Sciences, vol. 11, no. 7, pp. 37–41, May 2017.
+H. R. Kareem, H. H. Madhi, and K. A.-A. Mutlaq, "Hiding encrypted text in image steganography," Periodicals of Engineering and Natural Sciences, vol. 8, no. 2, pp. 703–707, Jun. 2020.
+M. T. A. Al-Bayati, "The hiding of multimedia secret files in dual RGB cover images using LSB steganography techniques," M.Sc. thesis, Dept. of Computer Science, Faculty of Information Technology, Middle East University, Amman, Jordan, May 2016.
+J. Zou, W. Cao, S. Yi, Y. Zheng, and Z. Hua, "Reversible data hiding over encrypted images via intrinsic correlation in block-based secret sharing," arXiv:2502.11121 [cs.CR], Feb. 2025.
+G. Swain, "Adaptive pixel value differencing steganography using both vertical and horizontal edges," Multimedia Tools and Applications, vol. 75, no. 21, pp. 13541–13556, 2016, doi: 10.1007/s11042-015-2937-2.
+J. Bai, C.-C. Chang, T.-S. Nguyen, C. Zhu, and Y. Liu, "A high payload steganographic algorithm based on edge detection," Displays, vol. 46, pp. 42–51, 2017, doi: 10.1016/j.displa.2016.12.004.
+V. Sedighi, R. Cogranne, and J. Fridrich, "Content-adaptive steganography by minimizing statistical detectability," IEEE Trans. Information Forensics and Security, vol. 11, no. 2, pp. 221–234, 2016, doi: 10.1109/TIFS.2015.2486744.
+S. Kaur, S. Singh, M. Kaur, and H.-N. Lee, "A systematic review of computational image steganography approaches," Archives of Computational Methods in Engineering, vol. 29, no. 7, pp. 4775–4797, 2022, doi: 10.1007/s11831-022-09749-0.
+D. R. I. M. Setiadi, S. Rustad, P. N. Andono, and G. F. Shidik, "Digital image steganography survey and investigation (goal, assessment, method, development, and dataset)," Signal Processing, vol. 206, art. 108908, 2023, doi: 10.1016/j.sigpro.2022.108908.
+M. Boroumand, M. Chen, and J. Fridrich, "Deep residual network for steganalysis of digital images," IEEE Trans. Information Forensics and Security, vol. 14, no. 5, pp. 1181–1193, 2019, doi: 10.1109/TIFS.2018.2871749.
+T.-S. Reinel, R.-P. Raúl, and I. Gustavo, "Deep learning applied to steganalysis of digital images: A systematic review," IEEE Access, vol. 7, 2019, doi: 10.1109/ACCESS.2019.2918086.
+National Institute of Standards and Technology, "Secure Hash Standard (SHS)," FIPS PUB 180-4, Aug. 2015, doi: 10.6028/NIST.FIPS.180-4.
+"The USC-SIPI Image Database," Signal and Image Processing Institute, University of Southern California, vol. 3, Miscellaneous. Available: https://sipi.usc.edu/database/ (accessed Dec. 2026).
+D. R. I. M. Setiadi, "PSNR vs SSIM: Imperceptibility quality assessment for image steganography," Multimedia Tools and Applications, vol. 80, no. 6, pp. 8423–8444, 2021, doi: 10.1007/s11042-020-10035-z.
+R. Cogranne, Q. Giboulot, and P. Bas, "ALASKA2: Challenging academic research on steganalysis with realistic images," in Proc. IEEE Int. Workshop on Information Forensics and Security (WIFS), 2020, doi: 10.1109/WIFS49906.2020.9360896.
