@@ -1,0 +1,191 @@
+[
+ {
+  "source": "Mohammed et al.",
+  "payload": 1024,
+  "method": "RB",
+  "psnr": 70.87942298096203,
+  "bytes": 1025
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 1024,
+  "method": "DQ",
+  "psnr": 70.92241583642029,
+  "bytes": 1025
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 1024,
+  "method": "DQ+C",
+  "psnr": 73.31915197531426,
+  "bytes": 581
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 2048,
+  "method": "RB",
+  "psnr": 67.92252644342801,
+  "bytes": 2054
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 2048,
+  "method": "DQ",
+  "psnr": 67.9203302683255,
+  "bytes": 2054
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 2048,
+  "method": "DQ+C",
+  "psnr": 70.62392721869611,
+  "bytes": 1095
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 3072,
+  "method": "RB",
+  "psnr": 66.16656577339127,
+  "bytes": 3080
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 3072,
+  "method": "DQ",
+  "psnr": 66.16398241615566,
+  "bytes": 3080
+ },
+ {
+  "source": "Mohammed et al.",
+  "payload": 3072,
+  "method": "DQ+C",
+  "psnr": 69.1313523300338,
+  "bytes": 1532
+ },
+ {
+  "source": "Yakoob",
+  "payload": 2500,
+  "method": "RB",
+  "psnr": 67.0390652384682,
+  "bytes": 2506
+ },
+ {
+  "source": "Yakoob",
+  "payload": 2500,
+  "method": "DQ",
+  "psnr": 67.07106597762333,
+  "bytes": 2506
+ },
+ {
+  "source": "Yakoob",
+  "payload": 2500,
+  "method": "DQ+C",
+  "psnr": 69.93331909414471,
+  "bytes": 1288
+ },
+ {
+  "source": "Masud et al.",
+  "payload": 10000,
+  "method": "RB",
+  "psnr": 61.04535280483828,
+  "bytes": 10022
+ },
+ {
+  "source": "Masud et al.",
+  "payload": 10000,
+  "method": "DQ",
+  "psnr": 61.05111506849428,
+  "bytes": 10022
+ },
+ {
+  "source": "Masud et al.",
+  "payload": 10000,
+  "method": "DQ+C",
+  "psnr": 65.13659399296895,
+  "bytes": 3885
+ },
+ {
+  "source": "Rahman et al.",
+  "payload": 16000,
+  "method": "RB",
+  "psnr": 59.01723016298412,
+  "bytes": 16068
+ },
+ {
+  "source": "Rahman et al.",
+  "payload": 16000,
+  "method": "DQ",
+  "psnr": 59.000375869348176,
+  "bytes": 16068
+ },
+ {
+  "source": "Rahman et al.",
+  "payload": 16000,
+  "method": "DQ+C",
+  "psnr": 63.338606896928084,
+  "bytes": 5907
+ },
+ {
+  "source": "Kareem et al. (256 x 256)",
+  "payload": 1024,
+  "method": "RB",
+  "psnr": 64.83597510050757,
+  "cover": 256
+ },
+ {
+  "source": "Kareem et al. (256 x 256)",
+  "payload": 1024,
+  "method": "DQ",
+  "psnr": 64.87319454526663,
+  "cover": 256
+ },
+ {
+  "source": "Kareem et al. (256 x 256)",
+  "payload": 1024,
+  "method": "DQ+C",
+  "psnr": 67.31945816108788,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (1 kB)",
+  "payload": 1024,
+  "method": "RB",
+  "psnr": 64.8911483370668,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (1 kB)",
+  "payload": 1024,
+  "method": "DQ",
+  "psnr": 64.8641924751387,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (1 kB)",
+  "payload": 1024,
+  "method": "DQ+C",
+  "psnr": 67.3105300040925,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (10 kB)",
+  "payload": 10240,
+  "method": "RB",
+  "psnr": 54.92100425845946,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (10 kB)",
+  "payload": 10240,
+  "method": "DQ",
+  "psnr": 54.91656719722914,
+  "cover": 256
+ },
+ {
+  "source": "Gowda (10 kB)",
+  "payload": 10240,
+  "method": "DQ+C",
+  "psnr": 59.03677704102592,
+  "cover": 256
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "lang": "Arabic",
+  "chars": 128,
+  "utf8": 236,
+  "packed": 108,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.84375,
+  "bpc_packed": 0.84375
+ },
+ {
+  "lang": "Arabic",
+  "chars": 256,
+  "utf8": 462,
+  "packed": 195,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.8046875,
+  "bpc_packed": 0.76171875
+ },
+ {
+  "lang": "Arabic",
+  "chars": 512,
+  "utf8": 920,
+  "packed": 337,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.796875,
+  "bpc_packed": 0.658203125
+ },
+ {
+  "lang": "Arabic",
+  "chars": 1024,
+  "utf8": 1812,
+  "packed": 633,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.76953125,
+  "bpc_packed": 0.6181640625
+ },
+ {
+  "lang": "Arabic",
+  "chars": 2048,
+  "utf8": 3602,
+  "packed": 1168,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.7587890625,
+  "bpc_packed": 0.5703125
+ },
+ {
+  "lang": "Arabic",
+  "chars": 4096,
+  "utf8": 7236,
+  "packed": 2051,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.7666015625,
+  "bpc_packed": 0.500732421875
+ },
+ {
+  "lang": "Arabic",
+  "chars": 8192,
+  "utf8": 14562,
+  "packed": 4106,
+  "method": "Arabic 1-byte + BZIP2",
+  "bpc_utf8": 1.777587890625,
+  "bpc_packed": 0.501220703125
+ },
+ {
+  "lang": "Arabic",
+  "chars": 15416,
+  "utf8": 26888,
+  "packed": 6775,
+  "method": "Arabic 1-byte + BZIP2",
+  "bpc_utf8": 1.7441619097042034,
+  "bpc_packed": 0.4394784639335755
+ },
+ {
+  "lang": "English",
+  "chars": 128,
+  "utf8": 128,
+  "packed": 108,
+  "method": "UTF-8 + DEFLATE",
+  "bpc_utf8": 1.0,
+  "bpc_packed": 0.84375
+ },
+ {
+  "lang": "English",
+  "chars": 256,
+  "utf8": 256,
+  "packed": 181,
+  "method": "UTF-8 + DEFLATE",
+  "bpc_utf8": 1.0,
+  "bpc_packed": 0.70703125
+ },
+ {
+  "lang": "English",
+  "chars": 512,
+  "utf8": 513,
+  "packed": 321,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.001953125,
+  "bpc_packed": 0.626953125
+ },
+ {
+  "lang": "English",
+  "chars": 1024,
+  "utf8": 1025,
+  "packed": 581,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.0009765625,
+  "bpc_packed": 0.5673828125
+ },
+ {
+  "lang": "English",
+  "chars": 2048,
+  "utf8": 2054,
+  "packed": 1095,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.0029296875,
+  "bpc_packed": 0.53466796875
+ },
+ {
+  "lang": "English",
+  "chars": 4096,
+  "utf8": 4104,
+  "packed": 1943,
+  "method": "Arabic 1-byte + DEFLATE",
+  "bpc_utf8": 1.001953125,
+  "bpc_packed": 0.474365234375
+ },
+ {
+  "lang": "English",
+  "chars": 8192,
+  "utf8": 8209,
+  "packed": 3287,
+  "method": "Arabic 1-byte + BZIP2",
+  "bpc_utf8": 1.0020751953125,
+  "bpc_packed": 0.4012451171875
+ },
+ {
+  "lang": "English",
+  "chars": 37983,
+  "utf8": 38162,
+  "packed": 12619,
+  "method": "UTF-8 + BZIP2",
+  "bpc_utf8": 1.0047126345996893,
+  "bpc_packed": 0.3322275754943001
+ }
+]

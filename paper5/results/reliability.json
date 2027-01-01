@@ -1,0 +1,8 @@
+{
+ "wrong_keys_accepted": 0,
+ "wrong_keys_tried": 200,
+ "special_ok": 7,
+ "special_total": 7,
+ "partition_identical": 21,
+ "partition_cases": 21
+}

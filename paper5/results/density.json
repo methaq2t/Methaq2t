@@ -1,0 +1,4265 @@
+[
+ {
+  "image": "baboon",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 61.10169874057093,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.01157853537992,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 61.09644835328745,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.1221532004968,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.1221532004968,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.06086062321309,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.360946681151056,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.36329866865454,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.29155139016924,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.027580921907855,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.10876798328847,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.11141235813313,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.13834626934042,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.159894130369906,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.13306395186087,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.34594656732193,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.36418808040679,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.328951012300784,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.70788139998875,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.6765625578033,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.70458735492595,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.14586943520792,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.09890864398978,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.122325565813775,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.61016046779138,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.60976674630803,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.57682092184319,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.15366848034661,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.18104754196541,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.165736660548745,
+  "depth": 1
+ },
+ {
+  "image": "baboon",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.78806109898105,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.767420271723694,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.65394859840315,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.39600536633176,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.42293355918846,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.61593510074182,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.01938909939584,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.007613785270124,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.67556196611459,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.69573009166397,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.72452308962517,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 47.013488486801016,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.390529994231635,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.364562711324865,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.39209595161781,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.1293483962862,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.12855163126055,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.848272059538246,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.86249813416474,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.858129120531416,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.32307610594313,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.60117072551283,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.60081794490898,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.951451630924026,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.40939248974288,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.35312435634063,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.51005380478919,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.162728025947814,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.15221648647876,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.17365582123571,
+  "depth": 2
+ },
+ {
+  "image": "baboon",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.456587205909315,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.44930335893724,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.919120450685114,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.246665600605375,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.25959427605298,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 42.01946531130729,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.05928419762737,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 39.09603982019791,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.192566230427516,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.881554936981885,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.88690431728197,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.55558363759942,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.708158945338475,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.70504162627722,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 39.996453291089914,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.559181478846355,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.558118672202,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.472214360088984,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.385615096441875,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.35114072960495,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 39.00652697560057,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.22675161758631,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.24551776786892,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.654180468545405,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.081926441531586,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.05183633257929,
+  "depth": 3
+ },
+ {
+  "image": "baboon",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.26772887848681,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 60.943505906311245,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.17409754569579,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 60.96551268996124,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.0565155054729,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.088772796859864,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.112464038581244,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.4159625865384,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.297919770035875,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.315917428222654,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.074099720508045,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.074099720508045,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.09205756340894,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.08163443165856,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.085113797987134,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.17124082479046,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.39110144097756,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.33070609206564,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.33978532047199,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.63224513233663,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.6765625578033,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.68059103029949,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.080441097441906,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.11701255283303,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.12897598539577,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.58562121830735,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.61508500037372,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.55324596329608,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.15952090906688,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.12170830227277,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.13474648467318,
+  "depth": 1
+ },
+ {
+  "image": "peppers",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.72643060689529,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.752920468455045,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.66336944293169,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.37507775051333,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.37737839845654,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.60872869423784,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.014664286044045,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.04850282580607,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.696378089372814,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.69921153167884,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.680072929080985,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 47.015196680126664,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.40404365960359,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.40574172543696,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.42341061583605,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.12695853960334,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.11948766034629,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.794177926191026,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.84869872473571,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.87108251425269,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.3614327618762,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.61707558558012,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.581459010713886,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.891612023655334,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.405193835826,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.377591506640286,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.51750699960602,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.14345862404382,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.11431088000799,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.16230282370681,
+  "depth": 2
+ },
+ {
+  "image": "peppers",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.4716247691608,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.40565350941749,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.92412635935807,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.23670362746804,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.238516306346284,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 42.04630765377699,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.01847736094865,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 39.038860077439374,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.216828404818735,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.83039221023079,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.824386281005594,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.54300070181496,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.65370206089056,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.6596160881731,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 39.91559849216446,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.52308478875638,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.49356309225683,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.45947777290695,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.34687614957906,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.2834598339585,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 39.02471456798605,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.14378502685814,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.17328086134871,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.6293035140698,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.032634287916366,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.05456161989564,
+  "depth": 3
+ },
+ {
+  "image": "peppers",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.246288976744005,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 61.039109181100784,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.07376973872923,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 60.98422131219997,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.11598486959616,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.138940110129425,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.22205693205951,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.36329866865454,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.29560291491609,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.38156988911569,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.084602615153024,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.09469177991856,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.04404461911079,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.15670820665273,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.143987831967344,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.13834626934042,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.38457961135475,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.34242478460236,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.37481519374951,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.67128085214581,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.70788139998875,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.70737446117423,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.09120428713686,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.11082224151553,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.09054454920831,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.59287040043414,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.59345870262533,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.5989533694345,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.130337313733605,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.14340146653647,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.150656667880725,
+  "depth": 1
+ },
+ {
+  "image": "splash",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.70429822258727,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.63305891556709,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.661986439576026,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.35184474161353,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.31155631171991,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.508978396999396,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.053209854225166,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.00820992302364,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.65769676519261,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.717674417814045,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.641050699507424,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 46.91140645698417,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.39443380739599,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.400319673934064,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.282997732645086,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.023993193641836,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.08328836341988,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.80916537469348,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.83506712678182,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.82399450375603,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.29493169124548,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.559079168023395,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.55876860829936,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.869747904623445,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.361944854209206,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.347796270015756,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.486281538765475,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.137958681013394,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.16985635902612,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.113785275812745,
+  "depth": 2
+ },
+ {
+  "image": "splash",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.386639963072746,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.35081451151281,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.91914706260039,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.23597420922377,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.21491956040779,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 41.97630704760469,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.01730684935106,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 38.97464742340237,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.13983140454654,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.83297762716444,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.7885652093331,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.48690033528284,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.65652343358598,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.591305113109165,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 39.94892282661192,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.486892409402365,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.45256888244647,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.38106285566836,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.3042108074666,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.2502560610523,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 38.94447051192274,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.172495744570874,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.14921207914252,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.568993024997454,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.02505651202283,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.014841420972665,
+  "depth": 3
+ },
+ {
+  "image": "splash",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.18772375267369,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 61.089457696133735,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.08771178864529,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 61.1174880948123,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.147801457458044,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.02277196527541,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.133631967501984,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.361534558623234,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.31708113262914,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.360946681151056,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.0942526328613,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.06623918475305,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.07541119411579,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.132008258912585,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.135176107930235,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.09905920555122,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.332461881383686,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.38369102929149,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.395553764935535,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.67304070708513,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.64571782770662,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.694467474268514,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.046351187488426,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.107509629304104,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.10574393539594,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.60799544121148,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.61685919995679,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.63523516259261,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.137570705106995,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.164137474581715,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.12839869574425,
+  "depth": 1
+ },
+ {
+  "image": "sailboat",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.79806085673139,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.770261456713406,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.678864005138735,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.39108955086736,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.379975465251846,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.60498214123191,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.00669264239266,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.07588588834939,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.76763232259857,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.72366006967548,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.679319185510366,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 46.99821298012911,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.41041483278998,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.43342875798267,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.40508165833157,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.07777284508309,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.10577297031335,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.86386707263333,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.83395032167341,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.85783800917165,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.34483971599202,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.613850636142715,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.66470509417778,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.90319478345433,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.34180997592348,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.37803831932462,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.4954152108336,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.20266948803218,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.17085028975858,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.16950143888445,
+  "depth": 2
+ },
+ {
+  "image": "sailboat",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.52389068275724,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.441135554294654,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.95890049077636,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.280671416206715,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.300509389250834,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 42.027216705553755,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.10445653240183,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 39.09475996530427,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.233692551856095,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.90026974650144,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.859554209371964,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.593770777008196,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.721500901495425,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.725957344188295,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 40.026521875355854,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.541654060544744,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.54513250521564,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.50384443604285,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.39903443462202,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.37678847394194,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 39.06796977252915,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.22737494779538,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.23016748102575,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.644314015765595,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.088002808414195,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.092397075491945,
+  "depth": 3
+ },
+ {
+  "image": "sailboat",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.26896008519095,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 61.20447416076276,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.14039676332874,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 60.938443215061,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.0365837672376,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.16290736771043,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.08527394888087,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.35977116488483,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.345103995189085,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.37036228336274,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.0618783601884,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.09513097138569,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.07978563527837,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.10430029973777,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.0896411455482,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.21907974711978,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.342718157441254,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.34858977980395,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.38813575879524,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.69118358388972,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.74070458588224,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.70636076103098,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.15389458960548,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.12431962259811,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.147874333982784,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.61272052784,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.57682092184319,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.59306649230996,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.15685973648068,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.173207324350244,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.142340745660306,
+  "depth": 1
+ },
+ {
+  "image": "house",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.90340655636791,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.812190619571695,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.7263200347076,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.51288449880974,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.40846787760981,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.593761835628285,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.07566569696247,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.02498949725431,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.707825541861595,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.81450097478444,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.73820198761328,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 46.97397815080079,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.48852051399126,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.38724034719206,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.34024542705696,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.159957200205405,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.09710788280092,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.8593607469179,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.95429953337627,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.87329386402122,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.37855825600927,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.650963974329834,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.63797773137653,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.96929240426631,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.46491741292785,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.45020275120555,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.56420661232506,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.21316060613006,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.26106738101044,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.25682857639258,
+  "depth": 2
+ },
+ {
+  "image": "house",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.450189227122145,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.37628144569455,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.9937928658716,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.296566896215694,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.16393559878888,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 42.04391397142789,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.056254359373796,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 39.02170874305437,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.22575680436831,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.93389096407116,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.81071464645149,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.55450278837163,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.71038985747162,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.63617688791219,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 40.03451335695627,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.589399653614436,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.46548120588508,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.471829312047966,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.36678546106212,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.30846129081911,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 38.98217615646235,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.28349644149985,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.206960045179926,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.66645767702082,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.069851428721314,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.04981517000123,
+  "depth": 3
+ },
+ {
+  "image": "house",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.22693228380174,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 60.994460086653206,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.08771178864529,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 61.00986365092761,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.10279644519128,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.09753226900853,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.03226285869389,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.336327411227344,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.390438474633804,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.361534558623234,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.08942494371687,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.06798474137584,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.11008996944419,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.10779787971181,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.12743655253897,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.16060243092094,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.34506585386657,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.35182255904368,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.31726857131134,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.68992121001255,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.71270027230035,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.640223905634265,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.129419709004736,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.11435848176712,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.124762870691875,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.62396325522519,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.60288239202032,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.600328123045955,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.14481616415687,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.130337313733605,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.16040832908652,
+  "depth": 1
+ },
+ {
+  "image": "tree",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.77950816577011,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.777243164956346,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.75666309468706,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.435892324459616,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.37631640949944,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.6208779047205,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 46.0489951828619,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 46.09204534254139,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.73839279216921,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.74513414517572,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.73011148520347,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 46.98821754921489,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.412871409931405,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.379683602056495,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.41649841813076,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.18477090172789,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.11913432763767,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.801458466955566,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.91236537133624,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.83353676302197,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.30916565674553,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.6899172709287,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.62637053396523,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.94873298934756,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.43931267542887,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.38317997195049,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.53909340638109,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.19737983834591,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.17614325052658,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.17290987017611,
+  "depth": 2
+ },
+ {
+  "image": "tree",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.52961779911789,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.459465774877216,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.991735778316325,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.322937416954346,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.322274745566006,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 42.06727603513766,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.09949510483151,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 39.10560653612891,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.27145918282805,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.89486174668579,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.87772298989853,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.595126362350484,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.73790085459607,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.73605187645165,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 40.047819462434106,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.5714371548096,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.57647640172824,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.552344676794334,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.37298442761888,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.37176073790651,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 39.02490996435461,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.25105536323545,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.260758625837354,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.63245617925973,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.04863587022682,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.076094136694564,
+  "depth": 3
+ },
+ {
+  "image": "tree",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.24964760005936,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.1,
+  "method": "SEQ",
+  "psnr": 61.126284826235974,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.1,
+  "method": "RB",
+  "psnr": 61.18657984282613,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.1,
+  "method": "DQ",
+  "psnr": 60.98251719414043,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.2,
+  "method": "SEQ",
+  "psnr": 58.01416184187823,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.2,
+  "method": "RB",
+  "psnr": 58.07043521232196,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.2,
+  "method": "DQ",
+  "psnr": 58.115104394211684,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.3,
+  "method": "SEQ",
+  "psnr": 56.34159123294389,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.3,
+  "method": "RB",
+  "psnr": 56.35331150673912,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.3,
+  "method": "DQ",
+  "psnr": 56.35096492026082,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.4,
+  "method": "SEQ",
+  "psnr": 55.12687005164362,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.4,
+  "method": "RB",
+  "psnr": 55.07016767422855,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.4,
+  "method": "DQ",
+  "psnr": 55.0453470467166,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.5,
+  "method": "SEQ",
+  "psnr": 54.14187138708187,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.5,
+  "method": "RB",
+  "psnr": 54.161665098391445,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.5,
+  "method": "DQ",
+  "psnr": 54.09871002405805,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.6,
+  "method": "SEQ",
+  "psnr": 53.29138734108537,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.6,
+  "method": "RB",
+  "psnr": 53.39585074888744,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.6,
+  "method": "DQ",
+  "psnr": 53.34125149138462,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.7,
+  "method": "SEQ",
+  "psnr": 52.678576326955024,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.7,
+  "method": "RB",
+  "psnr": 52.68941636318617,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.7,
+  "method": "DQ",
+  "psnr": 52.66500147101798,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.8,
+  "method": "SEQ",
+  "psnr": 52.062925668098146,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.8,
+  "method": "RB",
+  "psnr": 52.16954163609174,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.8,
+  "method": "DQ",
+  "psnr": 52.13052921641159,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.9,
+  "method": "SEQ",
+  "psnr": 51.63048553005464,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.9,
+  "method": "RB",
+  "psnr": 51.5766255620978,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 0.9,
+  "method": "DQ",
+  "psnr": 51.5989533694345,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.0,
+  "method": "SEQ",
+  "psnr": 51.1220601714096,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.0,
+  "method": "RB",
+  "psnr": 51.147469964923246,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.0,
+  "method": "DQ",
+  "psnr": 51.143224661731786,
+  "depth": 1
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.1,
+  "method": "SEQ",
+  "psnr": 46.673993914066855,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.1,
+  "method": "RB",
+  "psnr": 46.70149985134501,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.1,
+  "method": "DQ",
+  "psnr": 49.664123994069115,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.2,
+  "method": "SEQ",
+  "psnr": 46.344284096492444,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.2,
+  "method": "RB",
+  "psnr": 46.30656094878905,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.2,
+  "method": "DQ",
+  "psnr": 48.61010981837701,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.3,
+  "method": "SEQ",
+  "psnr": 45.997113508530376,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.3,
+  "method": "RB",
+  "psnr": 45.95119013477894,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.3,
+  "method": "DQ",
+  "psnr": 47.71576841430746,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.4,
+  "method": "SEQ",
+  "psnr": 45.65386933280077,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.4,
+  "method": "RB",
+  "psnr": 45.59285937395097,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.4,
+  "method": "DQ",
+  "psnr": 47.00693526095209,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.5,
+  "method": "SEQ",
+  "psnr": 45.40994257337314,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.5,
+  "method": "RB",
+  "psnr": 45.347818065159025,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.5,
+  "method": "DQ",
+  "psnr": 46.32821024618549,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.6,
+  "method": "SEQ",
+  "psnr": 45.08688159405963,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.6,
+  "method": "RB",
+  "psnr": 45.044261663255824,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.6,
+  "method": "DQ",
+  "psnr": 45.797119653978136,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.7,
+  "method": "SEQ",
+  "psnr": 44.83217229881504,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.7,
+  "method": "RB",
+  "psnr": 44.818716031707986,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.7,
+  "method": "DQ",
+  "psnr": 45.28354131779729,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.8,
+  "method": "SEQ",
+  "psnr": 44.59697840986593,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.8,
+  "method": "RB",
+  "psnr": 44.53747069885823,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.8,
+  "method": "DQ",
+  "psnr": 44.855759209605345,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.9,
+  "method": "SEQ",
+  "psnr": 44.34957157259036,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.9,
+  "method": "RB",
+  "psnr": 44.27144635378967,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 1.9,
+  "method": "DQ",
+  "psnr": 44.47983457503657,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.0,
+  "method": "SEQ",
+  "psnr": 44.106118689787934,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.0,
+  "method": "RB",
+  "psnr": 44.13898057940672,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.0,
+  "method": "DQ",
+  "psnr": 44.12606597854128,
+  "depth": 2
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.1,
+  "method": "SEQ",
+  "psnr": 39.487451129043095,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.1,
+  "method": "RB",
+  "psnr": 39.317778227416795,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.1,
+  "method": "DQ",
+  "psnr": 42.91502416071853,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.2,
+  "method": "SEQ",
+  "psnr": 39.25224423680249,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.2,
+  "method": "RB",
+  "psnr": 39.075936769339904,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.2,
+  "method": "DQ",
+  "psnr": 41.99997484856447,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.3,
+  "method": "SEQ",
+  "psnr": 39.09393267363492,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.3,
+  "method": "RB",
+  "psnr": 38.931181043696704,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.3,
+  "method": "DQ",
+  "psnr": 41.22947037186874,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.4,
+  "method": "SEQ",
+  "psnr": 38.951818973043714,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.4,
+  "method": "RB",
+  "psnr": 38.744358131211165,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.4,
+  "method": "DQ",
+  "psnr": 40.47549986993191,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.5,
+  "method": "SEQ",
+  "psnr": 38.80757449360674,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.5,
+  "method": "RB",
+  "psnr": 38.57082110444567,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.5,
+  "method": "DQ",
+  "psnr": 39.96547242150747,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.6,
+  "method": "SEQ",
+  "psnr": 38.60346472118201,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.6,
+  "method": "RB",
+  "psnr": 38.41119451864686,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.6,
+  "method": "DQ",
+  "psnr": 39.52124900725914,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.7,
+  "method": "SEQ",
+  "psnr": 38.409715042781926,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.7,
+  "method": "RB",
+  "psnr": 38.286792384466864,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.7,
+  "method": "DQ",
+  "psnr": 39.00101750173565,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.8,
+  "method": "SEQ",
+  "psnr": 38.263827803082584,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.8,
+  "method": "RB",
+  "psnr": 38.13032650471862,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.8,
+  "method": "DQ",
+  "psnr": 38.60704234540622,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.9,
+  "method": "SEQ",
+  "psnr": 38.10664332698272,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.9,
+  "method": "RB",
+  "psnr": 38.004281256891545,
+  "depth": 3
+ },
+ {
+  "image": "jellybeans",
+  "density": 2.9,
+  "method": "DQ",
+  "psnr": 38.21977462091855,
+  "depth": 3
+ }
+]

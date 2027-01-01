@@ -1,0 +1,137 @@
+[
+ {
+  "side": 256,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/1",
+  "leaves": 1167.142857142857,
+  "smooth_share": 0.08575931226958848
+ },
+ {
+  "side": 256,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/2",
+  "leaves": 2669.285714285714,
+  "smooth_share": 0.07895648371473171
+ },
+ {
+  "side": 256,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/4",
+  "leaves": 3394.0,
+  "smooth_share": 0.08760377042932492
+ },
+ {
+  "side": 256,
+  "chars": 8192,
+  "packed": false,
+  "bytes": 14562,
+  "tau": "1/1",
+  "leaves": 1167.142857142857,
+  "smooth_share": 0.3381502263284201
+ },
+ {
+  "side": 256,
+  "chars": 8192,
+  "packed": false,
+  "bytes": 14562,
+  "tau": "1/2",
+  "leaves": 2669.285714285714,
+  "smooth_share": 0.28415661836367423
+ },
+ {
+  "side": 256,
+  "chars": 8192,
+  "packed": false,
+  "bytes": 14562,
+  "tau": "1/4",
+  "leaves": 3394.0,
+  "smooth_share": 0.2675990228585272
+ },
+ {
+  "side": 128,
+  "chars": 4096,
+  "packed": true,
+  "bytes": 2051,
+  "tau": "1/1",
+  "leaves": 278.7142857142857,
+  "smooth_share": 0.2622181077976247
+ },
+ {
+  "side": 128,
+  "chars": 4096,
+  "packed": true,
+  "bytes": 2051,
+  "tau": "1/2",
+  "leaves": 688.4285714285714,
+  "smooth_share": 0.132519364583145
+ },
+ {
+  "side": 128,
+  "chars": 4096,
+  "packed": true,
+  "bytes": 2051,
+  "tau": "1/4",
+  "leaves": 837.5714285714286,
+  "smooth_share": 0.13415264706930888
+ },
+ {
+  "side": 128,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/1",
+  "leaves": 278.7142857142857,
+  "smooth_share": 0.38432499368931566
+ },
+ {
+  "side": 128,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/2",
+  "leaves": 688.4285714285714,
+  "smooth_share": 0.29573999430227266
+ },
+ {
+  "side": 128,
+  "chars": 2048,
+  "packed": false,
+  "bytes": 3602,
+  "tau": "1/4",
+  "leaves": 837.5714285714286,
+  "smooth_share": 0.26627220616278324
+ },
+ {
+  "side": 64,
+  "chars": 1024,
+  "packed": true,
+  "bytes": 633,
+  "tau": "1/1",
+  "leaves": 85.42857142857143,
+  "smooth_share": 0.30543799099717867
+ },
+ {
+  "side": 64,
+  "chars": 1024,
+  "packed": true,
+  "bytes": 633,
+  "tau": "1/2",
+  "leaves": 195.14285714285714,
+  "smooth_share": 0.1994055113905663
+ },
+ {
+  "side": 64,
+  "chars": 1024,
+  "packed": true,
+  "bytes": 633,
+  "tau": "1/4",
+  "leaves": 223.85714285714286,
+  "smooth_share": 0.1914180726955734
+ }
+]
